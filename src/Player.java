@@ -23,4 +23,7 @@ public class Player {
     public void setBalance(double balance) {
         this.balance += balance;
     }
+
+
+
 }
