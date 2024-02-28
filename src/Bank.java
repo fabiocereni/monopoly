@@ -1,17 +1,20 @@
 public class Bank {
     private double balance = 1000000;
+    //fa la transazione (la banca puo rimandere senza soldi?)
     public boolean transfer(Player player, double amount){
-        if(player == null)
+        if(player == null)//questo controllo server?? sappiamo già c
             return false;
 
         this.balance += -1 * amount;
         player.setBalance(amount);
-
+        showTrasfer(player,amount);
+        return true;
+    }
+    //visualizza la transazione appena fatta
+    public void showTrasfer(Player player,double amount){
         if(amount > 0)
             System.out.println(">Transfer completed!\t+" + amount + " CHF to " + player.getName());
         else if( amount < 0)
             System.out.println(">Transfer completed!\t" + amount + " CHF from " + player.getName());
-
-        return true;
     }
 }

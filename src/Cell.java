@@ -1,13 +1,12 @@
 public class Cell {
 
-    private static int id;
+    private int id=0;
     private CellType name;
-    private int cost;
-
+    private final int cost;
     public Cell(CellType name, int cost) {
         id++;
-        this.name = name;
-        this.cost = cost;
+        this.name = name == null ? CellType.TOLL: name;
+        this.cost = cost <= 0 ? 100 : cost;
     }
 
 }
