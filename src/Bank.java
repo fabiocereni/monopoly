@@ -1,6 +1,5 @@
 public class Bank {
     private double balance = 1000000;
-
     public boolean transfer(Player player, double amount){
         if(player == null)
             return false;
