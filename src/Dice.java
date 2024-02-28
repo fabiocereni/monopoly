@@ -1,15 +1,12 @@
-package src;
-
 import java.util.Random;
-
 public class Dice {
-    final int valoreMax;
+    final int valueMax;
 
-    public Dice(int valoreMax) {
-        this.valoreMax = valoreMax <= 0 ? 6 : valoreMax;
+    public Dice(int valueMax) {
+        this.valueMax = valueMax <= 0 ? 6 : valueMax;
     }
     //tira il dado e ritorna il valore uscito(1-max)
     public int roll(){
-        return (new Random()).nextInt(1,valoreMax+1);
+        return (new Random()).nextInt(1,valueMax+1);
     }
 }
