@@ -8,18 +8,19 @@ public class Player {
         id++;
         this.name = name.isEmpty() ? "Player " + id : name;
         this.symbol = symbol.isEmpty() ? "S" : symbol;
-        this.balance = balance <= 0 ? Bank.setPlayerBalance() : balance;
+        this.balance = balance <= 0 ? 2000 : balance;
         this.positionPlayer = 0;
     }
 
-    /**
-     * Serve per visualizzare nel tabellone il simbolo del player
-     */
     public String getSymbol() {
         return symbol;
     }
 
+    public String getName() {
+        return name;
+    }
+
     public void setBalance(double balance) {
-        this.balance = balance;
+        this.balance += balance;
     }
 }
