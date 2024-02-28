@@ -8,7 +8,7 @@ public class Player {
         id++;
         this.name = name.isEmpty() ? "Player " + id : name;
         this.symbol = symbol.isEmpty() ? "S" : symbol;
-        this.balance = balance <= 0 ? Bank.setPlayerBalance : balance;
+        this.balance = balance <= 0 ? Bank.setPlayerBalance() : balance;
         this.positionPlayer = 0;
     }
 
@@ -17,5 +17,9 @@ public class Player {
      */
     public String getSymbol() {
         return symbol;
+    }
+
+    public void setBalance(double balance) {
+        this.balance = balance;
     }
 }
