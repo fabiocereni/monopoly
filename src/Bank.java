@@ -1,30 +1,27 @@
 public class Bank {
     private double balance = 1000000;
 
-    public int setStartBalancePlayer() {
-        balance -= 2000;
-        return 2000;
+    public double getBalance() {
+        return balance;
     }
 
     //fa la transazione (la banca puo rimandere senza soldi?)
+    //se ammunt positivo da soldi al player se negativo toglie soldi
     public boolean transfer(Player player, double amount){
-        if(player == null)//questo controllo server?? sappiamo già c
+        if(player == null)
             return false;
 
         this.balance += -1 * amount;
-        player.setBalance(amount);
+        if(!player.setBalance(amount))
+            System.out.println("HA PERSO");
+            //dobbiamo festirlo nella classe partita
         showTransfer(player,amount);
         return true;
     }
     //visualizza la transazione appena fatta
     public void showTransfer(Player player,double amount){
-        if(amount > 0)
-            System.out.println(">Transfer completed!\t+" + amount + " CHF to " + player.getName());
-        else if( amount < 0)
-            System.out.println(">Transfer completed!\t" + amount + " CHF from " + player.getName());
+        System.out.println(">Transfer completed!\t" + amount + " CHF from " + player.getName()+"\nThe balance of bank is "+balance);
     }
 
-    public double getBalance() {
-        return balance;
-    }
+
 }

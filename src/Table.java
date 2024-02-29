@@ -3,8 +3,7 @@ import java.util.Random;
 public class Table {
 
     Cell[] cells;
-    static private final int MIN_COST = 50;
-    static private final int MAX_COST = 150;
+    static private final int MIN_COST = 50,MAX_COST = 150;
 
     public Table(int numberOfCell) {
         cells = new Cell[numberOfCell];
