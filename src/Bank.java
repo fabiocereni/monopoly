@@ -7,11 +7,11 @@ public class Bank {
 
         this.balance += -1 * amount;
         player.setBalance(amount);
-        showTrasfer(player,amount);
+        showTransfer(player,amount);
         return true;
     }
     //visualizza la transazione appena fatta
-    public void showTrasfer(Player player,double amount){
+    public void showTransfer(Player player,double amount){
         if(amount > 0)
             System.out.println(">Transfer completed!\t+" + amount + " CHF to " + player.getName());
         else if( amount < 0)
