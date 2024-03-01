@@ -20,7 +20,7 @@ public class StreamInput {
         return intInput;
     }
 //controlla solo min
-    public int inputIntBound(String msg,int min) {
+    public int inputIntMin(String msg,int min) {
         System.out.print(msg);
         int intInput;
         do {
