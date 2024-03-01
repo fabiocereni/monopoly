@@ -41,4 +41,30 @@ public class StreamInput {
         return scanner.nextLine();
     }
 
+    public void showMenu(Player player, Dice dice) {
+        int option = 0;
+        System.out.println("Game's menu: ");
+        System.out.println("1 - show tha balance of current player");
+        System.out.println("2 - dice roll and move current player");
+        System.out.print("Insert your option: ");
+        do {
+            option = inputInt(option);
+            if (option < 1 || option > 2)
+                System.out.print("Error, option has to between 1 and 2: ");
+        } while (option < 1 || option > 2);
+        scanner.nextLine();
+
+    }
+
+    // NON CANCELLARE
+    public int inputInt(int tmp) {
+        while(!scanner.hasNextInt()) {
+            System.out.print("Error, you have to put a int. Retry: ");
+            scanner.nextLine();
+        }
+        tmp = scanner.nextInt();
+        scanner.nextLine();
+        return tmp;
+    }
+
 }

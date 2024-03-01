@@ -3,9 +3,9 @@ public class Game {
     private Player[] listPlayers;
     private Dice dice;
     private Table table;
-    private Bank bank=new Bank();
+    private Bank bank = new Bank();
     private StreamInput input = new StreamInput();
-    static final int INITIAL_MONEY=2000;
+    static final int INITIAL_MONEY = 2000;
 
     public int numberOfPlayer() {
         return input.inputIntMin("Insert number of player: ",0);
@@ -14,14 +14,12 @@ public class Game {
     public Player addSinglePlayer() {
         String name = input.inputStr("Insert your name: ");
         char symbol = input.inputStr("Insert your symbol: ").charAt(0);
-        Player newPlayer= new Player(name, symbol);
-        bank.transfer(newPlayer,INITIAL_MONEY);
+        Player newPlayer = new Player(name, symbol);
+        System.out.println(bank.transfer(newPlayer,INITIAL_MONEY) ? bank.showTransfer(newPlayer, INITIAL_MONEY) : "Failed!");
         return newPlayer;
     }
 
-    public void addPlayerInGame(Player[] listPlayers,int nPlayers) {
-
-
+    public void addPlayerInGame(Player[] listPlayers, int nPlayers) {
         this.listPlayers = new Player[listPlayers.length];
         for (int i = 0; i < this.listPlayers.length; i++) {
             this.listPlayers[i] = listPlayers[i];
@@ -38,6 +36,10 @@ public class Game {
         for (int i = 0; i < listPlayers.length; i++) {
             listPlayers[i].getToString();
         }
+    }
+
+    public void showMenu(Player player) {
+        input.showMenu(player, dice);
     }
 
 

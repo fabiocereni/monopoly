@@ -1,6 +1,5 @@
 public class Player {
     private final String name;
-
     private final char symbol;
     private double balance=0;
     private int positionPlayer = 0;
@@ -23,13 +22,13 @@ public class Player {
     //fa transazione se numero positivo allora aggiunge se negativo toglie
     public boolean setBalance(double amount) {
         if(amount < 0 && amount >= this.balance)
-            return false;//non ha più soldi
+            return false;
         this.balance += amount;
         return true;
     }
 
     public void getToString() {
-        System.out.println("\nname: " + name + " symbol: " + symbol + " balance: " + balance + " position player: " + positionPlayer);
+        System.out.println("name: " + name + " symbol: " + symbol + " balance: " + balance + " position player: " + positionPlayer);
     }
 
 }

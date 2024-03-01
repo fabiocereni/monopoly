@@ -11,9 +11,15 @@ public class Test {
             listPlayers[i] = game.addSinglePlayer();
         }
 
-        game.addPlayerInGame(listPlayers);
+        game.addPlayerInGame(listPlayers, numberPlayer);
 
+        System.out.println();
         game.printListOfPlayerInGame();
+
+        System.out.println();
+        System.out.println();
+
+        game.showMenu();
 
 
 

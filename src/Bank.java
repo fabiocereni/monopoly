@@ -5,10 +5,6 @@ public class Bank {
         return balance;
     }
 
-
-
-    //fa la transazione (la banca puo rimandere senza soldi?)
-    //se ammunt positivo da soldi al player se negativo toglie soldi
     public boolean transfer(Player player, double amount){
         if(player == null)
             return false;
@@ -21,8 +17,7 @@ public class Bank {
         showTransfer(player, amount);
         return true;
     }
-    //visualizza la transazione appena fatta
-    public void showTransfer(Player player,double amount) {
-        System.out.println(">Transfer completed!\t" + amount + " CHF from " + player.getName() + "\nThe balance of bank is " + balance);
+    public String showTransfer(Player player,double amount) {
+        return ">Transfer completed!\t" + amount + " CHF from " + player.getName() + "\nThe balance of bank is " + balance;
     }
 }
