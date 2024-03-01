@@ -4,8 +4,6 @@ public class Test {
 
         Game game = new Game();
 
-        game.generateBank();
-
         int numberPlayer = game.numberOfPlayer();
         Player[] listPlayers = new Player[numberPlayer];
         for (int i = 0; i < numberPlayer; i++) {

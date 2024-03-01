@@ -3,13 +3,6 @@ import java.util.Scanner;
 public class StreamInput {
     static Scanner scanner = new Scanner(System.in);
 
-    //richiede char come input
-    public char inputChar(String msg){
-        System.out.print(msg);
-        char charIn= scanner.next().charAt(0);
-        scanner.nextLine();
-        return charIn;
-    }
     //controll sia min e max
     public int inputIntBound(String msg,int min,int max) {
         System.out.print(msg);
