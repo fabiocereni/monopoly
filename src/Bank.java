@@ -9,7 +9,6 @@ public class Bank {
         balance -= 2000;
         return 2000;
     }
-
     //fa la transazione (la banca puo rimandere senza soldi?)
     //se ammunt positivo da soldi al player se negativo toglie soldi
     public boolean transfer(Player player, double amount){
