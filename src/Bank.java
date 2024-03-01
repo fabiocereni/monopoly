@@ -17,7 +17,7 @@ public class Bank {
         showTransfer(player, amount);
         return true;
     }
-    public String showTransfer(Player player,double amount) {
-        return ">Transfer completed!\t" + amount + " CHF from " + player.getName() + "\nThe balance of bank is " + balance;
+    private void showTransfer(Player player,double amount) {
+        System.out.println(">Transfer completed!\t" + amount + " CHF from " + player.getName() + "\nThe balance of bank is " + balance);
     }
 }

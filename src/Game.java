@@ -8,23 +8,36 @@ public class Game {
     static final int INITIAL_MONEY = 2000;
 
     public int numberOfPlayer() {
-        return input.inputIntMin("Insert number of player: ",0);
+        return input.inputIntMin("Insert number of player: ",2);
     }
 
-    public Player addSinglePlayer() {
-        String name = input.inputStr("Insert your name: ");
-        char symbol = input.inputStr("Insert your symbol: ").charAt(0);
-        Player newPlayer = new Player(name, symbol);
-        System.out.println(bank.transfer(newPlayer,INITIAL_MONEY) ? bank.showTransfer(newPlayer, INITIAL_MONEY) : "Failed!");
-        return newPlayer;
-    }
-
-    public void addPlayerInGame(Player[] listPlayers, int nPlayers) {
-        this.listPlayers = new Player[listPlayers.length];
-        for (int i = 0; i < this.listPlayers.length; i++) {
-            this.listPlayers[i] = listPlayers[i];
+    public void addPlayer(int numberPlayer) {
+        String name;
+        char symbol;
+        listPlayers=new Player[numberPlayer];
+        for(int i=0;i<numberPlayer;i++){
+             name = input.inputStr("Insert your name: ");
+             do{
+                 symbol = input.inputStr("Insert your symbol: ").charAt(0);
+                 if(!isUniqSimbol(symbol))
+                     System.out.println("Error! The symbol has been taken. ");
+             }while(!isUniqSimbol(symbol));
+            this.listPlayers[i]=new Player(name, symbol);
+            bank.transfer(listPlayers[i],INITIAL_MONEY);
+            //System.out.println(bank.transfer(newPlayer,INITIAL_MONEY) ? bank.showTransfer(newPlayer, INITIAL_MONEY) : "Failed!");
             System.out.println("Player " + this.listPlayers[i].getName() + " has been added");
         }
+
+    }
+
+    public boolean isUniqSimbol(char symbolSrc){
+        for(Player playerSrc : listPlayers){
+            if(playerSrc==null)
+                break;
+            if(playerSrc.getSymbol()==symbolSrc)
+                return false;
+        }
+        return true;
     }
 
     public void generateDice() {
@@ -40,6 +53,10 @@ public class Game {
 
     public void showMenu(Player player) {
         input.showMenu(player, dice);
+    }
+
+    public void showMenu(int index) {
+        input.showMenu(listPlayers[index], dice);
     }
 
 

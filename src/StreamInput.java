@@ -14,7 +14,7 @@ public class StreamInput {
              }
              intInput=scanner.nextInt();
              if(intInput<min || intInput > max)
-                System.out.println("Errore! Il numero deve essere tra ("+ min + "-"+"max"+").Retry: ");
+                System.out.println("Errore! The number must be between ("+ min + "-"+"max"+").Retry: ");
     }while (intInput<min || intInput > max);
         scanner.nextLine();
         return intInput;
@@ -30,7 +30,7 @@ public class StreamInput {
             }
             intInput=scanner.nextInt();
             if(intInput<min)
-                System.out.println("Errore! Il numero deve essere più grande di "+ min + ".Retry: ");
+                System.out.println("Errore! The number must be larger than "+ min + ".Retry: ");
         }while (intInput<min);
         scanner.nextLine();
         return intInput;
