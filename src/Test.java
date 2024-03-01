@@ -15,7 +15,6 @@ public class Test {
 
         game.printListOfPlayerInGame();
 
-        System.out.println(game.bank.getBalance());
 
 
     }
