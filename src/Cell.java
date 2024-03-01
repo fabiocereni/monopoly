@@ -1,6 +1,6 @@
 public class Cell {
 
-    private int id = 0;
+    private int id = 0;//serve veramnete??
     private CellType name;
     private final int cost;
     public Cell(CellType name, int cost) {
