@@ -19,7 +19,9 @@ public class Game {
         return newPlayer;
     }
 
-    public void addPlayerInGame(Player[] listPlayers) {
+    public void addPlayerInGame(Player[] listPlayers,int nPlayers) {
+
+
         this.listPlayers = new Player[listPlayers.length];
         for (int i = 0; i < this.listPlayers.length; i++) {
             this.listPlayers[i] = listPlayers[i];
