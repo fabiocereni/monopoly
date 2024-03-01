@@ -29,8 +29,24 @@ public class Table {
         return CellType.values()[(int) (Math.random() * numberOfType + 1)];
     }
     //visualizza la tabella
-    public void show(){
+    public void tableGenerator(){
+        //Dimensioni singola cella
+        int cellWidth = 24;
+        int cellHeight = 7;
 
+        //Dimensioni tabella
+        int tableWidth = 5;
+        int tableHeight = 5;
+
+
+        String table = "-".repeat(cellWidth * tableWidth) + "\n";
+        for(int i = 0; i < cellHeight; i++){
+            String current = "";
+            if(level == 0){
+                current += "|" + " ".repeat(tableWidth - 2) + "|";
+                table += current.repeat()
+            }
+        }
     }
 
 }
