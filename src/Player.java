@@ -2,13 +2,12 @@ public class Player {
     private final String name;
 
     private final char symbol;
-    private double balance;
+    private double balance=0;
     private int positionPlayer = 0;
 
-    public Player(String name, char symbol, double initialBalance) {
+    public Player(String name, char symbol) {
         this.name = name == null || name.isEmpty() ? "Player idk" : name;
         this.symbol = symbol;//aggiungere controllo
-        this.balance = initialBalance <= 0 ? 2000 : initialBalance;
     }
 
     public char getSymbol() {
