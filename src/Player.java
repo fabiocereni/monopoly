@@ -1,10 +1,15 @@
 public class Player {
-    private final String name,symbol;
-    private double balance;
-    private int positionPlayer=0;
+    private final String name;
+    private final char symbol;
+    private double balance=0;
+    private int positionPlayer = 0;
 
+    public Player(String name, char symbol) {
+        this.name = name == null || name.isEmpty() ? "Player idk" : name;
+        this.symbol = symbol;//aggiungere controllo
+    }
 
-    public String getSymbol() {
+    public char getSymbol() {
         return symbol;
     }
 
@@ -13,22 +18,17 @@ public class Player {
     }
 
     public int getPositionPlayer() {return positionPlayer;}
-    public Player(String name, String symbol, double initialBalance) {
-        this.name = name == null || name.isEmpty() ? "Player idk" : name;
-        this.symbol = symbol == null || symbol.isEmpty() ? "S" : symbol;//dobbiamo vedere nella classe partita nessun giocatore stesso simbolo
-        this.balance = initialBalance <= 0 ? 2000 : initialBalance;
-    }
 
-    //fa transazione se numero positivo allora aggiunge sse negativo toglie
+    //fa transazione se numero positivo allora aggiunge se negativo toglie
     public boolean setBalance(double amount) {
-        if(amount<0 && amount>=this.balance)
-            return false;//non ha più soldi
+        if(amount < 0 && amount >= this.balance)
+            return false;
         this.balance += amount;
         return true;
     }
 
     public void getToString() {
-        System.out.println("\nname: " + name + " symbol: " + symbol + " balance: " + balance + " position player: " + positionPlayer);
+        System.out.println("name: " + name + " symbol: " + symbol + " balance: " + balance + " position player: " + positionPlayer);
     }
 
 }

@@ -1,22 +1,21 @@
 public class Test {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws CloneNotSupportedException {
 
-        Bank bank = new Bank();
+        Game game = new Game();
 
-        Player p1 = new Player("Fabio" , "F", 2000);
-        Player p2 = new Player("Kevin", "K",2000);
+        int numberPlayer = game.numberOfPlayer();
+        game.addPlayer(numberPlayer);
 
-        Player[] players = {p1, p2};
+        System.out.println();
+        game.printListOfPlayerInGame();
 
-        for (Player player : players) {
-            player.getToString();
-        }
+        System.out.println();
+        System.out.println();
 
-        System.out.println("The balance of bank is " + bank.getBalance());
+        game.showMenu(0);
 
-        bank.transfer(p1,-1000);
-        bank.transfer(p1,2000);
+
 
     }
 
