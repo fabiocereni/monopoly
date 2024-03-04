@@ -11,40 +11,58 @@ public class Table {
     }
 
     private void createCells() {
-        cells[0] = new Cell(CellType.START, 100);
-        for (int i = 1; i < cells.length; i++) {
+        cells[cells.length - 1] = new Cell(CellType.START, 100);
+        for (int i = 0; i < cells.length - 1; i++) {
             //[serve per distrubuire le tipologie][costo casella]
-            cells[i] = new Cell(CellType.values()[randomIntValue(1, CellType.values().length)-2], randomIntValue(MIN_COST,MAX_COST));
+            cells[i] = new Cell(CellType.values()[randomIntValue(1, CellType.values().length - 1)], -1 * randomIntValue(MIN_COST,MAX_COST));
         }
     }
     //bound è compreso
     private int randomIntValue(int origin,int bound){
         return (new Random()).nextInt(origin,(bound+1));
     }
-    //serve per generare il tipo della cella
-    //per ora inutile
-    private CellType generateTypeCell() {
-        int numberOfType = CellType.values().length;
-        return CellType.values()[(int) (Math.random() * numberOfType + 1)];
-    }
-    //visualizza la tabella
-    public void tableGenerator(){
-        //Dimensioni singola cella
-        int cellWidth = 24;
-        int cellHeight = 7;
 
-        //Dimensioni tabella
-        int tableWidth = 5;
-        int tableHeight = 5;
+    public void tableGenerator(int width, int height){
+        height = height - 2;
 
-
-        String table = "-".repeat(cellWidth * tableWidth) + "\n";
-        for(int i = 0; i < cellHeight; i++){
-            String current = "";
-            if(level == 0){
-                current += "|" + " ".repeat(tableWidth - 2) + "|";
-                table += current.repeat()
+        //Stampa la prima riga del tabellone
+        for(int row = 0; row < 7; row++){
+            for(int cell = 0; cell < width; cell++) {
+                for (int column = 0; column < 24; column++) {
+                    System.out.print(cells[cell].cellGenerator()[row][column]);
+                }
             }
+            System.out.println();
+        }
+
+        //Stampa le righe con solo due caselle nel tabellone
+        int last = width;
+        int current = last;
+        for(int i = 0; i < height; i++){
+            last = current + i * 2;
+            for(int row = 0; row < 7; row++){
+                for(int cell = last; cell < last + 2; cell++) {
+                    for (int column = 0; column < 24; column++) {
+                        System.out.print(cells[cell].cellGenerator()[row][column]);
+                    }
+                    System.out.print(" ".repeat(24 * (width-2)));
+                }
+                System.out.println();
+            }
+        }
+
+        //Stampa l'ultima riga nel tabellone
+        last = width + height * 2;
+        for(int row = 0; row < 7; row++){
+            for(int cell = last; cell < last + width; cell++) {
+                for (int column = 0; column < 24; column++) {
+                    if(cell != last + width - 1)
+                        System.out.print(cells[cell].cellGenerator()[row][column]);
+                    else
+                        System.out.print(cells[cells.length - 1].cellGenerator()[row][column]);
+                }
+            }
+            System.out.println();
         }
     }
 

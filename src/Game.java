@@ -2,7 +2,7 @@ public class Game {
 
     private Player[] listPlayers;
     private Dice dice;
-    private Table table;
+    private Table table = new Table(30); //Da risolvere problema dimensione (CREAZIONE METODO CHE CALCOLA DIMENSIONE)
     private Bank bank = new Bank();
     private StreamInput input = new StreamInput();
     static final int INITIAL_MONEY = 2000;
@@ -51,11 +51,8 @@ public class Game {
         }
     }
 
-    public void showMenu(Player player) {
-        input.showMenu(player, dice);
-    }
-
     public void showMenu(int index) {
+        table.tableGenerator(5,5);
         input.showMenu(listPlayers[index], dice);
     }
 
