@@ -19,17 +19,17 @@ public class Table {
     }
     //bound è compreso
     private int randomIntValue(int origin,int bound){
-        return (new Random()).nextInt(origin,(bound+1));
+        return new Random().nextInt(origin,(bound+1));
     }
 
-    public void tableGenerator(int width, int height){
+    public void tableGenerator(int width, int height, Player[] listPlayers){
         height = height - 2;
 
         //Stampa la prima riga del tabellone
         for(int row = 0; row < 7; row++){
             for(int cell = 0; cell < width; cell++) {
                 for (int column = 0; column < 24; column++) {
-                    System.out.print(cells[cell].cellGenerator()[row][column]);
+                    System.out.print(cells[cell].cellGenerator(listPlayers)[row][column]);
                 }
             }
             System.out.println();
@@ -43,7 +43,7 @@ public class Table {
             for(int row = 0; row < 7; row++){
                 for(int cell = last; cell < last + 2; cell++) {
                     for (int column = 0; column < 24; column++) {
-                        System.out.print(cells[cell].cellGenerator()[row][column]);
+                        System.out.print(cells[cell].cellGenerator(listPlayers)[row][column]);
                     }
                     System.out.print(" ".repeat(24 * (width-2)));
                 }
@@ -57,9 +57,9 @@ public class Table {
             for(int cell = last; cell < last + width; cell++) {
                 for (int column = 0; column < 24; column++) {
                     if(cell != last + width - 1)
-                        System.out.print(cells[cell].cellGenerator()[row][column]);
+                        System.out.print(cells[cell].cellGenerator(listPlayers)[row][column]);
                     else
-                        System.out.print(cells[cells.length - 1].cellGenerator()[row][column]);
+                        System.out.print(cells[cells.length - 1].cellGenerator(listPlayers)[row][column]);
                 }
             }
             System.out.println();

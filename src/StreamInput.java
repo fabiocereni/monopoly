@@ -41,7 +41,7 @@ public class StreamInput {
         return scanner.nextLine();
     }
 
-    public void showMenu(Player player, Dice dice) {
+    public int showMenu(Player player, Dice dice) {
         int option = 0;
         System.out.println("Game's menu: ");
         System.out.println("1 - show tha balance of current player");
@@ -52,8 +52,7 @@ public class StreamInput {
             if (option < 1 || option > 2)
                 System.out.print("Error, option has to between 1 and 2: ");
         } while (option < 1 || option > 2);
-        scanner.nextLine();
-
+        return option;
     }
 
     // NON CANCELLARE

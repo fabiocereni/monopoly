@@ -8,7 +8,7 @@ public class Cell {
         this.cost = cost;
     }
 
-    public char[][] cellGenerator(){
+    public char[][] cellGenerator(Player[] symbolPlayer){
         char[][] cellVisualizer = new char[][]{{'-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-','-'},
                                                {'|',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','|'},
                                                {'|',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ',' ','|'},
@@ -23,6 +23,9 @@ public class Cell {
         else
             addWords(cellVisualizer, splitWords("Receive " + cost + " CHF"), 2);
 
+        for (int i = 0; i < symbolPlayer.length; i++) {
+            addWords(cellVisualizer, splitWords(symbolPlayer[i].getSymbol() + ""), 5);
+        }
         return cellVisualizer;
     }
 

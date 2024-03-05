@@ -31,4 +31,8 @@ public class Player {
         System.out.println("name: " + name + " symbol: " + symbol + " balance: " + balance + " position player: " + positionPlayer);
     }
 
+    public double getBalance() {
+        return balance;
+    }
+
 }
