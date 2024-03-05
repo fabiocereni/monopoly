@@ -14,47 +14,62 @@ public class Game {
     public void addPlayer(int numberPlayer) {
         String name;
         char symbol;
-        listPlayers=new Player[numberPlayer];
-        for(int i=0;i<numberPlayer;i++){
+        listPlayers = new Player[numberPlayer];
+        for(int i = 0; i < numberPlayer; i++){
              name = input.inputStr("Insert your name: ");
              do{
                  symbol = input.inputStr("Insert your symbol: ").charAt(0);
-                 if(!isUniqSimbol(symbol))
+                 if(isUniqSymbol(symbol))
                      System.out.println("Error! The symbol has been taken. ");
-             }while(!isUniqSimbol(symbol));
-            this.listPlayers[i]=new Player(name, symbol);
-            bank.transfer(listPlayers[i],INITIAL_MONEY);
-            //System.out.println(bank.transfer(newPlayer,INITIAL_MONEY) ? bank.showTransfer(newPlayer, INITIAL_MONEY) : "Failed!");
+             }while(isUniqSymbol(symbol));
+            this.listPlayers[i] = new Player(name, symbol);
+            bank.transfer(listPlayers[i], INITIAL_MONEY);
             System.out.println("Player " + this.listPlayers[i].getName() + " has been added");
         }
 
     }
 
-    public boolean isUniqSimbol(char symbolSrc){
+    public boolean isUniqSymbol(char symbolSrc){
         for(Player playerSrc : listPlayers){
-            if(playerSrc==null)
+            if(playerSrc == null)
                 break;
-            if(playerSrc.getSymbol()==symbolSrc)
-                return false;
+            if(playerSrc.getSymbol() == symbolSrc)
+                return true;
         }
-        return true;
+        return false;
     }
 
+    /*
     public void generateDice() {
         dice = new Dice(input.inputIntMin("Insert number max of the dice: ",1));
+    }
+    */
+
+    public void generateDice() {
+        dice = new Dice(6);
+    }
+
+    public int rollDice() {
+        return dice.roll();
     }
 
     public void printListOfPlayerInGame() {
         System.out.println("List of player in game: ");
-        for (int i = 0; i < listPlayers.length; i++) {
-            listPlayers[i].getToString();
+        for (Player listPlayer : listPlayers) {
+            listPlayer.getToString();
         }
     }
 
-    public void showMenu(int index) {
-        table.tableGenerator(5,5);
-        input.showMenu(listPlayers[index], dice);
+    public void showTable(Player[] listPlayers) {
+        table.tableGenerator(5,5, listPlayers);
     }
 
+    public int showMenu(int index) {
+        return input.showMenu(listPlayers[index], dice);
+    }
+
+    public Player[] getListPlayers() {
+        return listPlayers;
+    }
 
 }
