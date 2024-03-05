@@ -23,6 +23,8 @@ public class Cell {
         else
             addWords(cellVisualizer, splitWords("Receive " + cost + " CHF"), 2);
 
+
+
         return cellVisualizer;
     }
 
