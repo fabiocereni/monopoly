@@ -17,6 +17,10 @@ public class Player {
         return name;
     }
 
+    public void setPositionPlayer(int positionPlayer) {
+        this.positionPlayer += positionPlayer;
+    }
+
     public int getPositionPlayer() {return positionPlayer;}
 
     //fa transazione se numero positivo allora aggiunge se negativo toglie

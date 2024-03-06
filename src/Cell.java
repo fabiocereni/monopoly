@@ -3,6 +3,8 @@ public class Cell {
     private CellType name;
     private final int cost;
 
+    private static int id;
+
     public Cell(CellType name, int cost) {
         this.name = name == null ? CellType.TOLL: name;
         this.cost = cost;
@@ -23,9 +25,7 @@ public class Cell {
         else
             addWords(cellVisualizer, splitWords("Receive " + cost + " CHF"), 2);
 
-        for (int i = 0; i < symbolPlayer.length; i++) {
-            addWords(cellVisualizer, splitWords(symbolPlayer[i].getSymbol() + ""), 5);
-        }
+            addWords(cellVisualizer, splitWords(id++ + ""), 5);
         return cellVisualizer;
     }
 

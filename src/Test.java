@@ -27,7 +27,6 @@ public class Test {
 
             for (int i = 0; i < listPlayer.length; i++) {
                 int choose = 0;
-
                 do {
                     System.out.println(listPlayer[i].getName().toUpperCase() + "'S TURN");
                     choose = game.showMenu(0);
@@ -40,6 +39,7 @@ public class Test {
                         case 2:
                             int numberDice = game.rollDice();
                             System.out.println("Player " + listPlayer[i].getName() + " is rolling the dice and the number is " + numberDice);
+                            listPlayer[i].setPositionPlayer(numberDice);
                             game.showTable(listPlayer);
                             break;
 
