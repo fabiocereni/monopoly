@@ -1,68 +1,31 @@
 import java.util.Scanner;
 
 public class StreamInput {
-    static Scanner scanner = new Scanner(System.in);
 
-    //controll sia min e max
-    public int inputIntBound(String msg,int min,int max) {
+    static Scanner input = new Scanner(System.in);
+
+    public int getInt(String msg) {
         System.out.print(msg);
-        int intInput;
-        do {
-             while (!scanner.hasNextInt()) {
-                System.out.print("Error! You have to put an integer. Retry: ");
-                scanner.nextLine();
-             }
-             intInput=scanner.nextInt();
-             if(intInput<min || intInput > max)
-                System.out.println("Errore! The number must be between ("+ min + "-"+"max"+").Retry: ");
-    }while (intInput<min || intInput > max);
-        scanner.nextLine();
-        return intInput;
-    }
-//controlla solo min
-    public int inputIntMin(String msg,int min) {
-        System.out.print(msg);
-        int intInput;
-        do {
-            while (!scanner.hasNextInt()) {
-                System.out.print("Error! You have to put an integer. Retry: ");
-                scanner.nextLine();
-            }
-            intInput=scanner.nextInt();
-            if(intInput<min)
-                System.out.println("Errore! The number must be larger than "+ min + ".Retry: ");
-        }while (intInput<min);
-        scanner.nextLine();
-        return intInput;
-    }
-
-    public String inputStr(String msg) {
-        System.out.print(msg);
-        return scanner.nextLine();
-    }
-
-    public int showMenu(Player player, Dice dice) {
-        int option = 0;
-        System.out.println("Game's menu: ");
-        System.out.println("1 - show tha balance of current player");
-        System.out.println("2 - dice roll and move current player");
-        System.out.print("Insert your option: ");
-        do {
-            option = inputInt(option);
-            if (option < 1 || option > 2)
-                System.out.print("Error, option has to between 1 and 2: ");
-        } while (option < 1 || option > 2);
-        return option;
-    }
-
-    // NON CANCELLARE
-    public int inputInt(int tmp) {
-        while(!scanner.hasNextInt()) {
-            System.out.print("Error, you have to put a int. Retry: ");
-            scanner.nextLine();
+        while (!input.hasNextInt()) {
+            System.out.print("You have to put an int, Retry: ");
+            input.nextLine();
         }
-        tmp = scanner.nextInt();
-        scanner.nextLine();
+        int tmpInt = input.nextInt();
+        input.nextLine();
+        return tmpInt;
+    }
+
+    public String getString(String msg) {
+        System.out.print(msg);
+        return input.nextLine();
+    }
+
+    public int ValidInput(int tmp, String msg, final int MIN) {
+        do {
+            tmp = getInt(msg);
+            if (tmp < MIN)
+                System.out.println("Not valid, it has to be larger than " + MIN);
+        } while (tmp < MIN);
         return tmp;
     }
 

@@ -1,38 +1,74 @@
 public class Player {
-    private final String name;
-    private final char symbol;
-    private double balance=0;
-    private int positionPlayer = 0;
 
-    public Player(String name, char symbol) {
-        this.name = name == null || name.isEmpty() ? "Player idk" : name;
-        this.symbol = symbol;//aggiungere controllo
+    private String playerName;
+    private char playerSymbol;
+    private double balance;
+    private int playerPosition;
+
+    public Player(String playerName, char playerSymbol) {
+        this.playerName = playerName == null || playerName.isBlank() ? "Player idk" : playerName;
+        this.playerSymbol = playerSymbol;
+        this.balance = 0;
+        this.playerPosition = 0;
     }
 
-    public char getSymbol() {
-        return symbol;
+    public void setBalance(double amount) {
+        balance += amount;
+        if (isValidBalance()) {
+            System.out.println("Player lost");
+            return;
+        } else if (amount < 0) {
+            System.out.println("Withdraw " + (-1) * amount + "fr to " + playerName);
+            return;
+        }
+        System.out.println(playerName + " received " + amount + "fr from bank");
     }
 
-    public String getName() {
-        return name;
+    public boolean isValidBalance() {
+        return !(balance > 0);
     }
 
-    public int getPositionPlayer() {return positionPlayer;}
-
-    //fa transazione se numero positivo allora aggiunge se negativo toglie
-    public boolean setBalance(double amount) {
-        if(amount < 0 && amount >= this.balance)
-            return false;
-        this.balance += amount;
-        return true;
-    }
-
-    public void getToString() {
-        System.out.println("name: " + name + " symbol: " + symbol + " balance: " + balance + " position player: " + positionPlayer);
+    public void setPlayerPosition(int playerPosition) {
+        this.playerPosition = playerPosition;
     }
 
     public double getBalance() {
         return balance;
     }
+
+    public String showBalance() {
+        return "Balance of " + playerName + " is " + balance;
+    }
+
+    public String getPlayerName() {
+        return playerName;
+    }
+
+    public char getPlayerSymbol() {
+        return playerSymbol;
+    }
+
+    public int getPlayerPosition() {
+        return playerPosition;
+    }
+
+    @Override
+    public String toString() {
+        return "Player{" +
+                "playerName='" + playerName + '\'' +
+                ", playerSymbol=" + playerSymbol +
+                ", balance=" + balance +
+                ", playerPosition=" + playerPosition +
+                '}';
+    }
+
+
+//    @Override
+//    public boolean equals(Object o) {
+//        if (this == o) return true;
+//        if (o == null || getClass() != o.getClass()) return false;
+//        Player player = (Player) o;
+//        return playerSymbol == player.playerSymbol;
+//    }
 
 }
