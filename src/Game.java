@@ -1,75 +1,145 @@
 public class Game {
 
-    private Player[] listPlayers;
-    private Dice dice;
-    private Table table = new Table(30); //Da risolvere problema dimensione (CREAZIONE METODO CHE CALCOLA DIMENSIONE)
+    private static final int MIN_PLAYER = 2;
+    private static final int MIN_WIDTH_HEIGHT_BOARD = 3;
+    private static final int MIN_NUMBER_DICE = 1;
     private Bank bank = new Bank();
     private StreamInput input = new StreamInput();
-    static final int INITIAL_MONEY = 2000;
+    private Board board;
+    private Dice dice;
+    private Player[] listPlayers;
 
-    public int numberOfPlayer() {
-        return input.inputIntMin("Insert number of player: ",2);
+    public void startGame() {
+
+        boolean lost = false;
+
+        createBoard();
+        createDice();
+        System.out.println();
+        createPlayers();
+        System.out.println();
+
+        showBoard();
+        System.out.println();
+
+        do {
+            for (Player listPlayer : listPlayers) {
+                lost = menu(listPlayer);
+                System.out.println();
+                if (lost)
+                    break;
+            }
+        } while (!lost);
+
+        System.out.println();
+        System.out.println();
+
+        for (Player listPlayer : listPlayers) {
+            if (listPlayer.isValidBalance())
+                System.out.println("Player " + listPlayer.getPlayerName().toUpperCase() + " lost.");
+        }
     }
 
-    public void addPlayer(int numberPlayer) {
-        String name;
-        char symbol;
+    private void createBoard() {
+        int width = input.ValidInput(0, "Insert the width of the board: ", MIN_WIDTH_HEIGHT_BOARD);
+        int height = input.ValidInput(0, "Insert the height of the board: ", MIN_WIDTH_HEIGHT_BOARD);
+        board = new Board(width, height);
+    }
+
+    private void createDice() {
+        int maxValueDice = input.ValidInput(0, "Insert the max number of the dice: ", MIN_NUMBER_DICE);
+        dice = new Dice(maxValueDice);
+    }
+
+    private void createPlayers() {
+        boolean isValidPlayer = false;
+        int numberPlayer = input.ValidInput(0, "insert number of players: ", MIN_PLAYER);
         listPlayers = new Player[numberPlayer];
-        for(int i = 0; i < numberPlayer; i++){
-             name = input.inputStr("Insert your name: ");
-             do{
-                 symbol = input.inputStr("Insert your symbol: ").charAt(0);
-                 if(isUniqSymbol(symbol))
-                     System.out.println("Error! The symbol has been taken. ");
-             }while(isUniqSymbol(symbol));
-            this.listPlayers[i] = new Player(name, symbol);
-            bank.transfer(listPlayers[i], INITIAL_MONEY);
-            System.out.println("Player " + this.listPlayers[i].getName() + " has been added");
+
+        for (int i = 0; i < listPlayers.length; i++) {
+            String name = "";
+            char symbol;
+            do {
+                System.out.println("Player " + (i + 1));
+                name = input.getString("Insert name: ");
+                symbol = input.getString("Insert symbol: ").charAt(0);
+                isValidPlayer = isUniqSymbol(symbol);
+            } while (isValidPlayer);
+            listPlayers[i] = new Player(name, symbol);
+            bank.transfer(listPlayers[i], 2000);
+            board.getListCells()[listPlayers[i].getPlayerPosition()].addPlayer(listPlayers[i]);
+            System.out.println();
         }
 
+        for (Player listPlayer : listPlayers) {
+            System.out.println(listPlayer.toString());
+        }
     }
 
-    public boolean isUniqSymbol(char symbolSrc){
-        for(Player playerSrc : listPlayers){
-            if(playerSrc == null)
-                break;
-            if(playerSrc.getSymbol() == symbolSrc)
+    private void showBoard() {
+        for (int i = 0; i < board.getListCells().length; i++) {
+            System.out.println(board.getListCells()[i].toString());
+        }
+    }
+
+    private boolean menu(Player player) {
+        boolean lost = false;
+        int scelta = 0;
+
+        do {
+            System.out.println(player.getPlayerName() + "'S TURN");
+            System.out.println("Menu game: ");
+            System.out.println("1 - show tha balance of current player");
+            System.out.println("2 - dice roll and move current player");
+            scelta = input.getInt("Insert your option: ");
+
+            switch (scelta) {
+                case 1:
+                    System.out.println(player.showBalance());
+                    System.out.println();
+                    break;
+
+                case 2:
+                    lost = turn(player);
+                    System.out.println();
+                    showBoard();
+                    break;
+
+                default:
+                    System.out.println("Not valid, Retry");
+            }
+        } while(scelta != 2);
+
+        return lost;
+    }
+
+    private int movePlayer(Player player, int numberDice) {
+        board.getListCells()[player.getPlayerPosition()].removePlayer(player);
+        int currentPositionPlayer = (player.getPlayerPosition() + numberDice) % board.getListCells().length;
+        player.setPlayerPosition(currentPositionPlayer);
+        board.getListCells()[currentPositionPlayer].addPlayer(player);
+        return board.getListCells()[currentPositionPlayer].getCost();
+    }
+
+    private boolean turn(Player player) {
+        int numberDice = dice.rollDice();
+        System.out.println(player.getPlayerName() + " is rolling the dice and the number is " + numberDice);
+        int valueOfCell = movePlayer(player, numberDice);
+        player.setBalance(valueOfCell);
+        System.out.println(player.showBalance());
+        return player.isValidBalance();
+    }
+
+    private boolean isUniqSymbol(char symbol) {
+        for (Player listPlayer : listPlayers) {
+            if (listPlayer == null)
+                return false;
+            if (listPlayer.getPlayerSymbol() == symbol) {
+                System.out.println("There are two player with the same symbol");
+                System.out.println();
                 return true;
+            }
         }
         return false;
     }
-
-    /*
-    public void generateDice() {
-        dice = new Dice(input.inputIntMin("Insert number max of the dice: ",1));
-    }
-    */
-
-    public void generateDice() {
-        dice = new Dice(6);
-    }
-
-    public int rollDice() {
-        return dice.roll();
-    }
-
-    public void printListOfPlayerInGame() {
-        System.out.println("List of player in game: ");
-        for (Player listPlayer : listPlayers) {
-            listPlayer.getToString();
-        }
-    }
-
-    public void showTable(Player[] listPlayers) {
-        table.tableGenerator(5,5, listPlayers);
-    }
-
-    public int showMenu(int index) {
-        return input.showMenu(listPlayers[index], dice);
-    }
-
-    public Player[] getListPlayers() {
-        return listPlayers;
-    }
-
 }
