@@ -84,16 +84,16 @@ public class Game {
 
     private boolean menu(Player player) {
         boolean lost = false;
-        int scelta = 0;
+        int option = 0;
 
         do {
             System.out.println(player.getPlayerName() + "'S TURN");
             System.out.println("Menu game: ");
             System.out.println("1 - show tha balance of current player");
             System.out.println("2 - dice roll and move current player");
-            scelta = input.getInt("Insert your option: ");
+            option = input.getInt("Insert your option: ");
 
-            switch (scelta) {
+            switch (option) {
                 case 1:
                     System.out.println(player.showBalance());
                     System.out.println();
@@ -108,7 +108,7 @@ public class Game {
                 default:
                     System.out.println("Not valid, Retry");
             }
-        } while(scelta != 2);
+        } while(option != 2);
 
         return lost;
     }
