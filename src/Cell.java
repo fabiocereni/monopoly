@@ -6,6 +6,9 @@ public class Cell {
     private static final int START_COST = 100;
     private static final int MIN_COST = 50;
     private static final int MAX_COST = 150;
+    private static final int WIDTH = 24;
+    private static final int HEIGHT = 7;
+
     private CellType cellType;
     private final int cost;
     private Player[] listPlayers = new Player[0];
@@ -56,11 +59,54 @@ public class Cell {
         return cost;
     }
 
+    public char[][] cellMatrix(){
+        char[][] matrix = new char[HEIGHT][WIDTH];
+
+        for(int i = 0; i < HEIGHT; i++){
+            for(int j = 0; j < WIDTH; j++){
+                if(i == 0 || i == HEIGHT - 1)
+                    matrix[i][j] = '-';
+                else if(j == 0 || j == WIDTH - 1)
+                    matrix[i][j] = '|';
+                else if(i == 1 && j <= cellType.toString().length())
+                    matrix[i][j] = cellType.toString().charAt(j - 1);
+                else
+                    matrix[i][j] = ' ';
+            }
+        }
+
+        String tmp = (cost < 0 ? -cost : cost) + " CHF";
+        if(this.cellType == CellType.START)
+            tmp = "Ricevi " + tmp;
+        else
+            tmp = "Paga " + tmp;
+
+        for(int j = 0; j < WIDTH - 1; j++){
+            if(j < tmp.length())
+                matrix[2][j + 1] = tmp.charAt(j);
+            if(j < listPlayers.length){
+                matrix[5][j + 1] = listPlayers[j].getPlayerSymbol();
+            }
+        }
+
+        return matrix;
+    }
+
     @Override
     public String toString() {
-        String string = cellType + " " + cost;
-        for (int i = 0; i < listPlayers.length; i++) {
-            string = string + " " + listPlayers[i].getPlayerSymbol();
+//        String string = cellType + " " + cost;
+//        for (int i = 0; i < listPlayers.length; i++) {
+//            string = string + " " + listPlayers[i].getPlayerSymbol();
+//        }
+//        return string;
+        char[][] matrix = cellMatrix();
+
+        String string  = "";
+        for(int i = 0; i < HEIGHT; i++){
+            for(int j = 0; j < WIDTH; j++){
+                string += matrix[i][j];
+            }
+            string += "\n";
         }
         return string;
     }

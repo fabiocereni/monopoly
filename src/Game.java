@@ -77,9 +77,10 @@ public class Game {
     }
 
     private void showBoard() {
-        for (int i = 0; i < board.getListCells().length; i++) {
-            System.out.println(board.getListCells()[i].toString());
-        }
+//        for (int i = 0; i < board.getListCells().length; i++) {
+//            System.out.println(board.getListCells()[i].toString());
+//        }
+        System.out.print(board.toString());
     }
 
     private boolean menu(Player player) {

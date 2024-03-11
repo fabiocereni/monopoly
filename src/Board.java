@@ -22,4 +22,55 @@ public class Board {
     public Cell[] getListCells() {
         return listCells;
     }
+
+    @Override
+    public String toString(){
+        String board = "";
+
+        //STAMPA LA PRIMA RIGA
+        int first = numberCells %2 == 0 ? numberCells/2 : (numberCells - 1)/2;
+        for (int i = 0; i < 7; i++) {
+            for (int c = first; c < first + width; c++) {
+                for (int j = 0; j < 24; j++) {
+                    board += listCells[c].cellMatrix()[i][j];
+                }
+            }
+            board += "\n";
+        }
+
+        //STAMPA LE COPPIE
+        int cont = 0;
+        int last = first + width;
+        while (cont < height - 2){
+            first = first - 1;
+
+            for(int i = 0; i < 7; i++){
+                for(int j = 0; j < 24; j++){
+                    board += listCells[first].cellMatrix()[i][j];
+                }
+                board += " ".repeat(24 * (width - 2));
+                for(int j = 0; j < 24; j++){
+                    board += listCells[last].cellMatrix()[i][j];
+                }
+
+                board += "\n";
+            }
+
+            last++;
+            cont++;
+        }
+
+        //STAMPA L'ULTIMA RIGA
+        first = first - 1;
+        for (int i = 0; i < 7; i++) {
+            for (int c = first; c >= 0; c--) {
+                for (int j = 0; j < 24; j++) {
+                    board += listCells[c].cellMatrix()[i][j];
+                }
+            }
+            board += "\n";
+        }
+
+        return board;
+    }
 }
