@@ -7,7 +7,7 @@ public class Player {
 
     public Player(String playerName, char playerSymbol) {
         this.playerName = playerName == null || playerName.isBlank() ? "Player idk" : playerName;
-        this.playerSymbol = playerSymbol;
+        this.playerSymbol = playerSymbol == '0' ? 'A' : playerSymbol;
         this.balance = 0;
         this.playerPosition = 0;
     }

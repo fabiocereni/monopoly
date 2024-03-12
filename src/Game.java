@@ -116,6 +116,9 @@ public class Game {
 
     private int movePlayer(Player player, int numberDice) {
         board.getListCells()[player.getPlayerPosition()].removePlayer(player);
+        int totalPositionPlayer = player.getPlayerPosition() + numberDice;
+        if (totalPositionPlayer > board.getListCells().length)
+            bank.transfer(player, board.getListCells()[0].getCost());
         int currentPositionPlayer = (player.getPlayerPosition() + numberDice) % board.getListCells().length;
         player.setPlayerPosition(currentPositionPlayer);
         board.getListCells()[currentPositionPlayer].addPlayer(player);

@@ -17,7 +17,13 @@ public class StreamInput {
 
     public String getString(String msg) {
         System.out.print(msg);
-        return input.nextLine();
+        String string = "";
+        do {
+            string = input.nextLine().trim();
+            if (string.isEmpty())
+                System.out.print("Not valid, String has to be longer than 1 character, Retry: ");
+        } while (string.isEmpty());
+        return string;
     }
 
     public int ValidInput(int tmp, String msg, final int MIN) {
