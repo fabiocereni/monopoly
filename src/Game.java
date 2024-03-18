@@ -40,15 +40,15 @@ public class Game {
     }
 
     private void createBoard() {
-//        int width = input.ValidInput(0, "Insert the width of the board: ", MIN_WIDTH_HEIGHT_BOARD);
-//        int height = input.ValidInput(0, "Insert the height of the board: ", MIN_WIDTH_HEIGHT_BOARD);
-//        board = new Board(width, height);
+//      int width = input.ValidInput(0, "Insert the width of the board: ", MIN_WIDTH_HEIGHT_BOARD);
+//      int height = input.ValidInput(0, "Insert the height of the board: ", MIN_WIDTH_HEIGHT_BOARD);
+//      board = new Board(width, height);
         board = new Board(MIN_WIDTH_HEIGHT_BOARD, MIN_WIDTH_HEIGHT_BOARD);
     }
 
     private void createDice() {
-//        int maxValueDice = input.ValidInput(0, "Insert the max number of the dice: ", MIN_NUMBER_DICE);
-//        dice = new Dice(maxValueDice);
+//      int maxValueDice = input.ValidInput(0, "Insert the max number of the dice: ", MIN_NUMBER_DICE);
+//      dice = new Dice(maxValueDice);
         dice = new Dice(MIN_NUMBER_DICE);
     }
 
