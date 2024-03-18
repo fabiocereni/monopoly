@@ -95,11 +95,6 @@ public class Cell {
 
     @Override
     public String toString() {
-//        String string = cellType + " " + cost;
-//        for (int i = 0; i < listPlayers.length; i++) {
-//            string = string + " " + listPlayers[i].getPlayerSymbol();
-//        }
-//        return string;
         char[][] matrix = cellMatrix();
 
         String string  = "";
