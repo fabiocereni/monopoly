@@ -1,3 +1,5 @@
+import java.util.List;
+
 public class Board {
 
     private int width;
@@ -15,8 +17,11 @@ public class Board {
 
     private void initialCell() {
         listCells[0] = new Cell(CellType.START);
+        int first = numberCells %2 == 0 ? numberCells/2 : (numberCells - 1)/2;
+        listCells[first] = new Cell(CellType.PARKING);
         for (int i = 1; i < listCells.length; i++)
-            listCells[i] = new Cell(CellType.TOLL);
+            if (listCells[i] == null)
+                listCells[i] = new Cell(CellType.TOLL);
     }
 
     public Cell[] getListCells() {

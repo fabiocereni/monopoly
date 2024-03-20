@@ -1,12 +1,14 @@
 public class Game {
-    private static final int MIN_PLAYER = 2;
-    private static final int MIN_WIDTH_HEIGHT_BOARD = 5;
-    private static final int MIN_NUMBER_DICE = 4;
+    private static final int MIN_PLAYER = 4;
+    private static final int MIN_WIDTH_HEIGHT_BOARD = 9;
+    private static final int NUMBER_OF_DICE = 2;
+    private static final int MAX_NUMBER_DICE = 6;
     private Bank bank = new Bank();
     private StreamInput input = new StreamInput();
     private Board board;
     private Dice dice;
     private Player[] listPlayers;
+    private Dice[] listDice;
 
     public void startGame() {
 
@@ -17,7 +19,6 @@ public class Game {
         System.out.println();
         createPlayers();
         System.out.println();
-
         showBoard();
         System.out.println();
 
@@ -46,10 +47,14 @@ public class Game {
         board = new Board(MIN_WIDTH_HEIGHT_BOARD, MIN_WIDTH_HEIGHT_BOARD);
     }
 
+    // POSSIAMO USARE UN SOLO DADO (VEDERE)
     private void createDice() {
 //      int maxValueDice = input.ValidInput(0, "Insert the max number of the dice: ", MIN_NUMBER_DICE);
 //      dice = new Dice(maxValueDice);
-        dice = new Dice(MIN_NUMBER_DICE);
+        listDice = new Dice[NUMBER_OF_DICE];
+        for (int i = 0; i < listDice.length; i++) {
+            listDice[i] = new Dice(MAX_NUMBER_DICE);
+        }
     }
 
     private void createPlayers() {
@@ -128,7 +133,10 @@ public class Game {
     }
 
     private boolean turn(Player player) {
-        int numberDice = dice.rollDice();
+        int numberDice = 0;
+        for (int i = 0; i < listDice.length; i++) {
+            numberDice += listDice[i].rollDice();
+        }
         System.out.println(player.getPlayerName() + " is rolling the dice and the number is " + numberDice);
         int valueOfCell = movePlayer(player, numberDice);
         player.setBalance(valueOfCell);

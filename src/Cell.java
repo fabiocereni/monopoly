@@ -22,7 +22,9 @@ public class Cell {
     private int signValueCell() {
         if (cellType.toString().equals("START"))
             return START_COST;
-        return new Random().nextInt(MIN_COST, MAX_COST + 1) * (-1);
+        else if (cellType == CellType.TOLL)
+            return new Random().nextInt(MIN_COST, MAX_COST + 1) * (-1);
+        return 0;
     }
 
     public void addPlayer(Player player) {
@@ -75,11 +77,14 @@ public class Cell {
             }
         }
 
-        String tmp = (cost < 0 ? -cost : cost) + " CHF";
-        if(this.cellType == CellType.START)
-            tmp = "Ricevi " + tmp;
-        else
-            tmp = "Paga " + tmp;
+        String tmp = "";
+        if (this.cellType != CellType.PARKING) {
+            tmp = (cost < 0 ? -cost : cost) + " CHF";
+            if (this.cellType == CellType.START)
+                tmp = "Ricevi " + tmp;
+            else if (this.cellType == CellType.TOLL)
+                tmp = "Paga " + tmp;
+        }
 
         int space = 0;
         for(int j = 0; j < WIDTH - 1; j++){
@@ -91,6 +96,10 @@ public class Cell {
         }
 
         return matrix;
+    }
+
+    public CellType getCellType() {
+        return cellType;
     }
 
     @Override
