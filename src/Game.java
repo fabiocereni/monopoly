@@ -1,9 +1,7 @@
 public class Game {
-
-    private static final int NUMBER_DICE = 2;
-    private static final int MIN_PLAYER = 4;
-    private static final int MIN_WIDTH_HEIGHT_BOARD = 9;
-    private static final int MIN_NUMBER_DICE = 1;
+    private static final int MIN_PLAYER = 2;
+    private static final int MIN_WIDTH_HEIGHT_BOARD = 5;
+    private static final int MIN_NUMBER_DICE = 4;
     private Bank bank = new Bank();
     private StreamInput input = new StreamInput();
     private Board board;
@@ -42,27 +40,30 @@ public class Game {
     }
 
     private void createBoard() {
-        int width = input.ValidInput(0, "Insert the width of the board: ", MIN_WIDTH_HEIGHT_BOARD);
-        int height = input.ValidInput(0, "Insert the height of the board: ", MIN_WIDTH_HEIGHT_BOARD);
-        board = new Board(width, height);
+//      int width = input.ValidInput(0, "Insert the width of the board: ", MIN_WIDTH_HEIGHT_BOARD);
+//      int height = input.ValidInput(0, "Insert the height of the board: ", MIN_WIDTH_HEIGHT_BOARD);
+//      board = new Board(width, height);
+        board = new Board(MIN_WIDTH_HEIGHT_BOARD, MIN_WIDTH_HEIGHT_BOARD);
     }
 
     private void createDice() {
-        int maxValueDice = input.ValidInput(0, "Insert the max number of the dice: ", MIN_NUMBER_DICE);
-        dice = new Dice(maxValueDice);
+//      int maxValueDice = input.ValidInput(0, "Insert the max number of the dice: ", MIN_NUMBER_DICE);
+//      dice = new Dice(maxValueDice);
+        dice = new Dice(MIN_NUMBER_DICE);
     }
 
     private void createPlayers() {
         boolean isValidPlayer = false;
-        int numberPlayer = input.ValidInput(0, "insert number of players: ", MIN_PLAYER);
-        listPlayers = new Player[numberPlayer];
+//      int numberPlayer = input.ValidInput(0, "insert number of players: ", MIN_PLAYER);
+//      listPlayers = new Player[numberPlayer];
+        listPlayers = new Player[MIN_PLAYER];
 
         for (int i = 0; i < listPlayers.length; i++) {
             String name = "";
             char symbol;
+            System.out.println("Player " + (i + 1));
+            name = input.getString("Insert name: ");
             do {
-                System.out.println("Player " + (i + 1));
-                name = input.getString("Insert name: ");
                 symbol = input.getString("Insert symbol: ").charAt(0);
                 isValidPlayer = isUniqSymbol(symbol);
             } while (isValidPlayer);

@@ -81,13 +81,12 @@ public class Cell {
         else
             tmp = "Paga " + tmp;
 
-        int k = 1;
+        int space = 0;
         for(int j = 0; j < WIDTH - 1; j++){
             if(j < tmp.length())
                 matrix[2][j + 1] = tmp.charAt(j);
             if(j < listPlayers.length){
-                matrix[5][j + k] = listPlayers[j].getPlayerSymbol();
-                k++;
+                matrix[5][j + space++ + 1 ] = listPlayers[j].getPlayerSymbol();
             }
         }
 
