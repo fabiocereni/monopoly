@@ -81,11 +81,13 @@ public class Cell {
         else
             tmp = "Paga " + tmp;
 
+        int k = 1;
         for(int j = 0; j < WIDTH - 1; j++){
             if(j < tmp.length())
                 matrix[2][j + 1] = tmp.charAt(j);
             if(j < listPlayers.length){
-                matrix[5][j + 1] = listPlayers[j].getPlayerSymbol();
+                matrix[5][j + k] = listPlayers[j].getPlayerSymbol();
+                k++;
             }
         }
 
@@ -94,11 +96,6 @@ public class Cell {
 
     @Override
     public String toString() {
-//        String string = cellType + " " + cost;
-//        for (int i = 0; i < listPlayers.length; i++) {
-//            string = string + " " + listPlayers[i].getPlayerSymbol();
-//        }
-//        return string;
         char[][] matrix = cellMatrix();
 
         String string  = "";

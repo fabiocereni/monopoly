@@ -1,7 +1,8 @@
 public class Game {
 
-    private static final int MIN_PLAYER = 2;
-    private static final int MIN_WIDTH_HEIGHT_BOARD = 3;
+    private static final int NUMBER_DICE = 2;
+    private static final int MIN_PLAYER = 4;
+    private static final int MIN_WIDTH_HEIGHT_BOARD = 9;
     private static final int MIN_NUMBER_DICE = 1;
     private Bank bank = new Bank();
     private StreamInput input = new StreamInput();
