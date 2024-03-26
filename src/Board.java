@@ -17,6 +17,17 @@ public class Board {
 
     private void initialCell() {
         listCells[0] = new Cell(CellType.START);
+        //STAZIONI
+        int last = (width - 1) / 2;
+        int span = 2 * last;
+        listCells[last] = new Cell(CellType.STAZIONE_SUD);
+        last += span;
+        listCells[last] = new Cell(CellType.STAZIONE_OVEST);
+        last += span;
+        listCells[last] = new Cell(CellType.STAZIONE_NORD);
+        last += span;
+        listCells[last] = new Cell(CellType.STAZIONE_EST);
+
         int first = numberCells %2 == 0 ? numberCells/2 : (numberCells - 1)/2;
         listCells[first] = new Cell(CellType.PARKING);
         for (int i = 1; i < listCells.length; i++)

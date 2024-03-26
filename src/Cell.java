@@ -22,9 +22,9 @@ public class Cell {
     private int signValueCell() {
         if (cellType.toString().equals("START"))
             return START_COST;
-        else if (cellType == CellType.TOLL)
+        //else if (cellType == CellType.TOLL )
             return new Random().nextInt(MIN_COST, MAX_COST + 1) * (-1);
-        return 0;
+        //return 0;
     }
 
     public void addPlayer(Player player) {
@@ -82,7 +82,7 @@ public class Cell {
             tmp = (cost < 0 ? -cost : cost) + " CHF";
             if (this.cellType == CellType.START)
                 tmp = "Ricevi " + tmp;
-            else if (this.cellType == CellType.TOLL)
+            else //if (this.cellType == CellType.TOLL)
                 tmp = "Paga " + tmp;
         }
 
