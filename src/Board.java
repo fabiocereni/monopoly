@@ -56,9 +56,9 @@ public class Board {
 
         //STAMPA LE COPPIE
         int cont = 0;
+        first = first - 1;
         int last = first + width;
         while (cont < height - 2){
-            first = first - 1;
 
             for(int i = 0; i < 7; i++){
                 for(int j = 0; j < 24; j++){
@@ -73,6 +73,7 @@ public class Board {
             }
 
             last++;
+            first--;
             cont++;
         }
 
