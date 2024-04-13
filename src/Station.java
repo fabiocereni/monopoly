@@ -1,0 +1,6 @@
+public class Station extends Cell{
+    @Override
+    protected int signValueCell() {
+        return 0;
+    }
+}

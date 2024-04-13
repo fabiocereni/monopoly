@@ -3,6 +3,7 @@ public class Game {
     private static final int MIN_WIDTH_HEIGHT_BOARD = 9;
     private static final int NUMBER_OF_DICE = 2;
     private static final int MAX_NUMBER_DICE = 6;
+    private static final double START_AMOUNT=200;
     private Bank bank = new Bank();
     private StreamInput input = new StreamInput();
     private Board board;
@@ -12,8 +13,6 @@ public class Game {
 
     public void startGame() {
 
-        boolean lost = false;
-
         createBoard();
         createDice();
         System.out.println();
@@ -22,22 +21,26 @@ public class Game {
         showBoard();
         System.out.println();
 
-        do {
-            for (Player listPlayer : listPlayers) {
-                lost = menu(listPlayer);
-                System.out.println();
-                if (lost)
-                    break;
+        //continua finche solo 1 player nell'array
+        for(int i=0;listPlayers.length-1 > 1;i++){
+            if(i==listPlayers.length)//se arriva al ultimo player lo faccio tornare al primo
+                i=0;
+            if(menu(listPlayers[i])){
+                System.out.println("Player"+listPlayers[i].getPlayerName()+"eliminato!");
+                listPlayers[i]=null;
+                //creo newArray
+                Player[] newArray=new Player[listPlayers.length - 1];
+                int posAdd=0;
+                for(int j=0;j<listPlayers.length;j++){//copio player validi
+                    if(j==i)
+                        continue;
+                    newArray[posAdd]=listPlayers[j];
+                    posAdd++;
+                }
+                listPlayers=newArray;
             }
-        } while (!lost);
-
-        System.out.println();
-        System.out.println();
-
-        for (Player listPlayer : listPlayers) {
-            if (listPlayer.isValidBalance())
-                System.out.println("Player " + listPlayer.getPlayerName().toUpperCase() + " lost.");
         }
+        System.out.println("Il player" + listPlayers[0].getPlayerName() + "Ha vinto");
     }
 
     private void createBoard() {
@@ -47,7 +50,6 @@ public class Game {
         board = new Board(MIN_WIDTH_HEIGHT_BOARD, MIN_WIDTH_HEIGHT_BOARD);
     }
 
-    // POSSIAMO USARE UN SOLO DADO (VEDERE)
     private void createDice() {
 //      int maxValueDice = input.ValidInput(0, "Insert the max number of the dice: ", MIN_NUMBER_DICE);
 //      dice = new Dice(maxValueDice);
@@ -73,7 +75,7 @@ public class Game {
                 isValidPlayer = isUniqSymbol(symbol);
             } while (isValidPlayer);
             listPlayers[i] = new Player(name, symbol);
-            bank.transfer(listPlayers[i], 2000);
+            bank.transfer(listPlayers[i], START_AMOUNT);
             board.getListCells()[listPlayers[i].getPlayerPosition()].addPlayer(listPlayers[i]);
             System.out.println();
         }
@@ -84,10 +86,7 @@ public class Game {
     }
 
     private void showBoard() {
-//        for (int i = 0; i < board.getListCells().length; i++) {
-//            System.out.println(board.getListCells()[i].toString());
-//        }
-        System.out.print(board.toString());
+        System.out.print(board);
     }
 
     private boolean menu(Player player) {
@@ -110,7 +109,7 @@ public class Game {
                 case 2:
                     lost = turn(player);
                     System.out.println();
-                    showBoard();
+                    //showBoard();
                     break;
 
                 default:

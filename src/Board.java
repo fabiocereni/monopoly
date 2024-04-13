@@ -16,8 +16,15 @@ public class Board {
     }
 
     private void initialCell() {
-        listCells[0] = new Cell(CellType.START);
+
+        listCells[0] = new Go();
         //STAZIONI
+        for(int i=(width - 1) / 2;i<listCells.length-1;i=i+(width - 1))
+            listCells[i]=new Station();
+
+
+
+        /*
         int last = (width - 1) / 2;
         int span = 2 * last;
         listCells[last] = new Cell(CellType.STAZIONE_SUD);
@@ -27,12 +34,12 @@ public class Board {
         listCells[last] = new Cell(CellType.STAZIONE_NORD);
         last += span;
         listCells[last] = new Cell(CellType.STAZIONE_EST);
-
+    */
         int first = numberCells %2 == 0 ? numberCells/2 : (numberCells - 1)/2;
-        listCells[first] = new Cell(CellType.PARKING);
+        listCells[first] = new Parking();
         for (int i = 1; i < listCells.length; i++)
             if (listCells[i] == null)
-                listCells[i] = new Cell(CellType.TOLL);
+                listCells[i] = new Property();
     }
 
     public Cell[] getListCells() {
@@ -41,7 +48,11 @@ public class Board {
 
     @Override
     public String toString(){
-        String board = "";
+        for (Cell x : listCells)
+            System.out.println(x);
+        return "";
+    }
+        /*String board = "";
 
         //STAMPA LA PRIMA RIGA
         int first = numberCells %2 == 0 ? numberCells/2 : (numberCells - 1)/2;
@@ -89,5 +100,5 @@ public class Board {
         }
 
         return board;
-    }
+    }*/
 }
