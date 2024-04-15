@@ -48,8 +48,11 @@ public class Board {
 
     @Override
     public String toString(){
-        for (Cell x : listCells)
+        for (Cell x : listCells){
             System.out.println(x);
+            System.out.println(Color.NERO);
+        }
+
         return "";
     }
         /*String board = "";

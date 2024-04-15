@@ -7,4 +7,8 @@ public enum Name {
     Name(Color colore) {
         this.colore = colore;
     }
+
+    public String getColore() {
+        return ""+colore;
+    }
 }
