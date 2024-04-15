@@ -19,27 +19,16 @@ public class Board {
 
         listCells[0] = new Go();
         //STAZIONI
-        for(int i=(width - 1) / 2;i<listCells.length-1;i=i+(width - 1))
-            listCells[i]=new Station();
+        for(int i = (width - 1) / 2; i < listCells.length - 1 ; i = i + (width - 1))
+            listCells[i] = new Station();
 
-
-
-        /*
-        int last = (width - 1) / 2;
-        int span = 2 * last;
-        listCells[last] = new Cell(CellType.STAZIONE_SUD);
-        last += span;
-        listCells[last] = new Cell(CellType.STAZIONE_OVEST);
-        last += span;
-        listCells[last] = new Cell(CellType.STAZIONE_NORD);
-        last += span;
-        listCells[last] = new Cell(CellType.STAZIONE_EST);
-    */
         int first = numberCells %2 == 0 ? numberCells/2 : (numberCells - 1)/2;
         listCells[first] = new Parking();
-        for (int i = 1; i < listCells.length; i++)
-            if (listCells[i] == null)
-                listCells[i] = new Property(Name.VIA_TEST);
+        for (int j = 0; j < Name.values().length; j++) {
+            for (int i = 1; i < listCells.length; i++)
+                if (listCells[i] == null)
+                    listCells[i] = new Property(Name.values()[j]);
+        }
     }
 
     public Cell[] getListCells() {

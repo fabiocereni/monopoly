@@ -7,8 +7,9 @@ public enum Color {
     Color(String codColore) {
         this.codColore = codColore;
     }
+
     @Override
     public String toString() {
-        return ""+codColore;
+        return codColore + "";
     }
 }

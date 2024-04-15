@@ -49,19 +49,28 @@ public abstract class Cell {
         return cost;
     }
 
-    @Override
-    public String toString() {
+    public String toString(Name name) {
+        String string  = "";
 
-        String string  = """
-        ------------------------
-        -----------------------|
-        -----------------------|
-        -----------------------|
-        -----------------------|
-        -----------------------|
-        -----------------------|
-        ------------------------""";
+        for (int i = 0; i < WIDTH; i++) {
+            string += "-";
+        }
 
-        return string+this.getClass();
+        for (int i = 0; i < HEIGHT; i++) {
+            for (int j = 0; j < WIDTH; j++) {
+                if (j == 0 || j == WIDTH - 1)
+                    string += "|";
+                else if (i < name.toString().length())
+                    string += name.toString().charAt(j - 1);
+                else
+                    string += " ";
+            }
+        }
+
+        for (int i = 0; i < WIDTH; i++) {
+            string += "-";
+        }
+
+        return string + this.getClass();
     }
 }
