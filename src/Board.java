@@ -39,7 +39,7 @@ public class Board {
         listCells[first] = new Parking();
         for (int i = 1; i < listCells.length; i++)
             if (listCells[i] == null)
-                listCells[i] = new Property();
+                listCells[i] = new Property(Name.VIA_TEST);
     }
 
     public Cell[] getListCells() {

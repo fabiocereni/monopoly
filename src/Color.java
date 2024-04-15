@@ -7,5 +7,4 @@ public enum Color {
     Color(String codColore) {
         this.codColore = codColore;
     }
-
 }
