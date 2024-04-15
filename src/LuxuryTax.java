@@ -8,4 +8,9 @@ public class LuxuryTax extends Cell{
     public String getNome() {
         return "LuxuryTax";
     }
+
+    @Override
+    public String toString() {
+        return super.toString();
+    }
 }

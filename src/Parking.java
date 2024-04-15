@@ -9,4 +9,9 @@ public class Parking extends Cell{
     public String getNome() {
         return "Parking";
     }
+
+    @Override
+    public String toString() {
+        return super.toString();
+    }
 }
