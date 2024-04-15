@@ -1,4 +1,5 @@
 import java.util.List;
+import java.util.Random;
 
 public class Board {
 
@@ -25,13 +26,28 @@ public class Board {
 
         int first = numberCells %2 == 0 ? numberCells/2 : (numberCells - 1)/2;
         listCells[first] = new Parking();
-        for (int j = 0; j < Name.values().length; j++) {
-            for (int i = 1; i < listCells.length; i++)
-                if (listCells[i] == null)
-                    listCells[i] = new Property(Name.values()[j]);
+        int cntName=0;
+        Name[] nomi=shuffleArray(Name.values());
+        for (int j = 0; j < listCells.length-1; j++) {
+                if (listCells[j] == null)
+                    listCells[j] = new Property(nomi[cntName++]);
+
         }
+    }
 
 
+
+    static Name[] shuffleArray(Name[] array)
+    {
+        Random rand = new Random();
+
+        for (int i = 0; i < array.length; i++) {
+            int randomIndexToSwap = rand.nextInt(array.length);
+            Name temp = array[randomIndexToSwap];
+            array[randomIndexToSwap] = array[i];
+            array[i] = temp;
+        }
+        return array;
     }
 
     public Cell[] getListCells() {
@@ -42,7 +58,7 @@ public class Board {
     public String toString(){
         String tabella = "";
         for (Cell x : listCells){
-            tabella += x.toString() + "\n";
+            tabella += x+ "\n";
         }
         return tabella;
     }
