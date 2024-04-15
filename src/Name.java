@@ -1,6 +1,7 @@
 public enum Name {
 
     GO(Color.ROSA),
+    STAZIONE_SUD(Color.NERO), STAZIONE_NORD(Color.NERO), STAZIONE_EST(Color.NERO), STAZIONE_OVEST(Color.NERO), SOCIETA_ACQUA_POTABILE(Color.NERO), SOCIETA_ELETTRICITA(Color.NERO),
     VICOLO_CORTO(Color.MARRONE), VICOLO_STRETTO(Color.MARRONE),
     BASTIONI_GRAN_SASSO(Color.AZZURRO), VIALE_MONTEROSA(Color.AZZURRO), VIALE_VESUVIO(Color.AZZURRO),
     VIA_ACCADEMIA(Color.ROSA), CORSO_ATENEO(Color.ROSA), PIAZZA_UNIVERSITA(Color.ROSA),
@@ -8,8 +9,7 @@ public enum Name {
     VIA_MARCO_POLO(Color.ROSSO), CORSO_MAGELLANO(Color.ROSSO), LARGO_COLOMBO(Color.ROSSO),
     VIALE_COSTANTINO(Color.GIALLO), VIALE_TRAIANO(Color.GIALLO), PIAZZA_GIULIO_CESARE(Color.GIALLO),
     VIA_ROMA(Color.VERDE), CORSO_IMPERO(Color.VERDE), LARGO_AUGUSTO(Color.VERDE),
-    VIALE_DEI_GIARDINI(Color.BLU), PARCO_DELLA_VITTORIA(Color.BLU),
-    STAZIONE_SUD(Color.NERO), STAZIONE_NORD(Color.NERO), STAZIONE_EST(Color.NERO), STAZIONE_OVEST(Color.NERO), SOCIETA_ACQUA_POTABILE(Color.NERO), SOCIETA_ELETTRICITA(Color.NERO);
+    VIALE_DEI_GIARDINI(Color.BLU), PARCO_DELLA_VITTORIA(Color.BLU);
 
     private final Color colore;
 
@@ -23,6 +23,6 @@ public enum Name {
 
     @Override
     public String toString() {
-        return super.toString() + getColore();
+        return getColore() + this.name().toString() + Color.NERO;
     }
 }

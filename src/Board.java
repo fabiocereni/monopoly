@@ -18,6 +18,7 @@ public class Board {
     private void initialCell() {
 
         listCells[0] = new Go();
+
         //STAZIONI
         for(int i = (width - 1) / 2; i < listCells.length - 1 ; i = i + (width - 1))
             listCells[i] = new Station();
@@ -29,6 +30,8 @@ public class Board {
                 if (listCells[i] == null)
                     listCells[i] = new Property(Name.values()[j]);
         }
+
+
     }
 
     public Cell[] getListCells() {
@@ -37,60 +40,11 @@ public class Board {
 
     @Override
     public String toString(){
+        String tabella = "";
         for (Cell x : listCells){
-            System.out.println(x);
-            System.out.println(Color.NERO);
+            tabella += x.toString() + "\n";
         }
-
-        return "";
+        return tabella;
     }
-        /*String board = "";
 
-        //STAMPA LA PRIMA RIGA
-        int first = numberCells %2 == 0 ? numberCells/2 : (numberCells - 1)/2;
-        for (int i = 0; i < 7; i++) {
-            for (int c = first; c < first + width; c++) {
-                for (int j = 0; j < 24; j++) {
-                    board += listCells[c].cellMatrix()[i][j];
-                }
-            }
-            board += "\n";
-        }
-
-        //STAMPA LE COPPIE
-        int cont = 0;
-        first = first - 1;
-        int last = first + width;
-        while (cont < height - 2){
-
-            for(int i = 0; i < 7; i++){
-                for(int j = 0; j < 24; j++){
-                    board += listCells[first].cellMatrix()[i][j];
-                }
-                board += " ".repeat(24 * (width - 2));
-                for(int j = 0; j < 24; j++){
-                    board += listCells[last].cellMatrix()[i][j];
-                }
-
-                board += "\n";
-            }
-
-            last++;
-            first--;
-            cont++;
-        }
-
-        //STAMPA L'ULTIMA RIGA
-        first = first - 1;
-        for (int i = 0; i < 7; i++) {
-            for (int c = first; c >= 0; c--) {
-                for (int j = 0; j < 24; j++) {
-                    board += listCells[c].cellMatrix()[i][j];
-                }
-            }
-            board += "\n";
-        }
-
-        return board;
-    }*/
 }

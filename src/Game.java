@@ -86,7 +86,7 @@ public class Game {
     }
 
     private void showBoard() {
-        System.out.print(board);
+        System.out.print(board.toString());
     }
 
     private boolean menu(Player player) {

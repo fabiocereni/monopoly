@@ -49,28 +49,31 @@ public abstract class Cell {
         return cost;
     }
 
-    public String toString(Name name) {
+    public String toString(Cell cell) {
         String string  = "";
 
-        for (int i = 0; i < WIDTH; i++) {
-            string += "-";
-        }
-
         for (int i = 0; i < HEIGHT; i++) {
-            for (int j = 0; j < WIDTH; j++) {
-                if (j == 0 || j == WIDTH - 1)
-                    string += "|";
-                else if (i < name.toString().length())
-                    string += name.toString().charAt(j - 1);
-                else
-                    string += " ";
+            if (i == 0 || i < HEIGHT - 1)
+                for (int j = 0; j < WIDTH; j++) {
+                    string += "-";
+                }
+            else if (i == 2) {
+                for (int j = 0; j < WIDTH - 2; j++) {
+                    if (j < cell.getNome().length()) {
+                        string += cell.getNome().charAt(j);
+                    } else
+                        string += " ";
+                }
+            } else if (i == 3) {
+                string += "Paga " + cell.cost;
+            } else {
+                string += " ";
             }
         }
 
-        for (int i = 0; i < WIDTH; i++) {
-            string += "-";
-        }
-
-        return string + this.getClass();
+        return string;
     }
+
+    public abstract String getNome();
+
 }

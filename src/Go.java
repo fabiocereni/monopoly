@@ -8,4 +8,9 @@ public class Go extends Cell{
         return START_COST;
     }
 
+    @Override
+    public String getNome() {
+        return "Go";
+    }
+
 }

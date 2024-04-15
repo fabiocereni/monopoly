@@ -16,6 +16,10 @@ public class Property extends Cell{
     }
 
     @Override
+    public String getNome() {
+        return "" + name;
+    }
+    @Override
     public String toString() {
         return super.toString()+name.getColore()+name;
     }
