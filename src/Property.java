@@ -20,8 +20,4 @@ public class Property extends Cell{
         return "" + name;
     }
 
-    @Override
-    public String toString() {
-        return super.toString();
-    }
 }

@@ -12,7 +12,7 @@ public enum Name {
     VIA_ROMA(Color.VERDE), CORSO_IMPERO(Color.VERDE), LARGO_AUGUSTO(Color.VERDE),
     VIALE_DEI_GIARDINI(Color.BLU), PARCO_DELLA_VITTORIA(Color.BLU),
 
-    A(Color.AZZURRO),B(Color.AZZURRO),C(Color.AZZURRO);//A(Color.AZZURRO),A(Color.AZZURRO);
+    A(Color.AZZURRO),B(Color.AZZURRO),C(Color.AZZURRO);
 
     private final Color colore;
 
@@ -26,6 +26,6 @@ public enum Name {
 
     @Override
     public String toString() {
-        return getColore() + super.toString() + Color.NERO;
+        return getColore() + super.toString();
     }
 }

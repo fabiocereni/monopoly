@@ -73,6 +73,7 @@ public abstract class Cell {
                         else
                             cella.append(" ");
                     }
+                    cella.append(Color.NERO);
                     cella.append("|\n");
                     break;
                 case 2:
