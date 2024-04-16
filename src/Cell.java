@@ -5,7 +5,7 @@ public abstract class Cell {
 
     private static final int WIDTH = 24;
     private static final int HEIGHT = 7;
-
+    private Name name;
     private final int cost;
     private Player[] listPlayers = new Player[0];
     private int numberPlayer = 0;
