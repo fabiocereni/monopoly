@@ -70,8 +70,11 @@ public class Board {
     @Override
     public String toString(){
         String tabella = "";
-        for (Cell x : listCells){
-            tabella += x+ "\n";
+        for (int i = 0; i < listCells.length; i++){
+            for (int j = listCells.length / 2; j < listCells.length / 2 + 9; j++) {
+                tabella += listCells[j].toString().substring(0, listCells[i].toString().length() - 1);
+            }
+            break;
         }
         return tabella;
     }

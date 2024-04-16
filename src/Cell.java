@@ -109,7 +109,7 @@ public abstract class Cell {
                 default:
                     cella.append("|");
                     cella.append(" ".repeat(WIDTH - 2));
-                    cella.append("|\n");
+                    cella.append("|");
 
             }
         }
