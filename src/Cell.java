@@ -67,11 +67,9 @@ public abstract class Cell {
                     break;
                 case 1:
                     cella.append("|");
-                    for (int j = 0; j < WIDTH - 2; j++) {
-                        if (j < this.getNome().length())
-                            cella.append(this.getNome().charAt(j));
-                        else
-                            cella.append(" ");
+                    cella.append(this.getNome());
+                    for (int j = 0; j < WIDTH - this.getNome().length() + 3; j++) {
+                        cella.append(" ");
                     }
                     cella.append(Color.NERO);
                     cella.append("|\n");
