@@ -1,9 +1,7 @@
 public class Station extends Cell{
 
-    private Name name;
-
     public Station(Name name){
-        this.name=name;
+        super(name);
     }
 
 
@@ -12,8 +10,4 @@ public class Station extends Cell{
         return 0;
     }
 
-    @Override
-    public String getNome() {
-        return "Stazione";
-    }
 }

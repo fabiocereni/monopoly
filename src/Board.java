@@ -18,23 +18,31 @@ public class Board {
     }
 
     private void initialCell() {
+        //tolgo 4 da array(nomi) go,parking,2 tax = 6
+        Random ramdom=new Random();
 
-        listCells[0] = new Go();
-
-        //STAZIONI
-        //primi 4 sono le stazione
         Name[] nomi = Name.values();
+        listCells[0] = new Go();
+        listCells[listCells.length/2]=new Parking();
         int cntStazione = 0;
-        for(int i = (width - 1) / 2; i < listCells.length - 1 ; i = i + (width - 1)) {
-            listCells[i] = new Station(nomi[cntStazione++]);
-            if (cntStazione == 3)
-                break;
-        }
-        //toglie i 4 e salva di nuove nell'array
-        Name[] tmp = new Name[nomi.length - 4];
+        for(int i = (width - 1) / 2; i < listCells.length - 1 || cntStazione==4; i = i + (width - 1))
+            listCells[i] = new Station(nomi[4+cntStazione]);
+        //aggiungo a caso le due tasse
+        int cntAdd;
+        do{
+            cntAdd=ramdom.nextInt(listCells.length);
+        }while(listCells[cntAdd]!=null);
+        listCells[cntAdd]=new LuxuryTax();
+        do{
+            cntAdd=ramdom.nextInt(listCells.length);
+        }while(listCells[cntAdd]!=null);
+        listCells[ramdom.nextInt(listCells.length)]=new PercentageTax();
+
+        Name[] tmp = new Name[nomi.length - 8];
         for (int i = 0; i < tmp.length; i++) {
-            tmp[i] = nomi[i + 4];
+            tmp[i] = nomi[i + 8];
         }
+
 
         nomi = Arrays.copyOf(tmp, tmp.length);
 
