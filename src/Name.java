@@ -1,4 +1,7 @@
 public enum Name {
+
+    GO(Color.NERO),
+    STAZIONE_NORD(Color.NERO), STAZIONE_SUD(Color.NERO), STAZIONE_EST(Color.NERO), STAZIONE_OVEST(Color.NERO),
     SOCIETA_ACQUA_POTABILE(Color.NERO), SOCIETA_ELETTRICITA(Color.NERO),
     VICOLO_CORTO(Color.MARRONE), VICOLO_STRETTO(Color.MARRONE),
     BASTIONI_GRAN_SASSO(Color.AZZURRO), VIALE_MONTEROSA(Color.AZZURRO), VIALE_VESUVIO(Color.AZZURRO),
@@ -23,6 +26,6 @@ public enum Name {
 
     @Override
     public String toString() {
-        return getColore() + this.name().toString() + Color.NERO;
+        return getColore() + super.toString() + Color.NERO;
     }
 }

@@ -1,3 +1,4 @@
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -21,20 +22,32 @@ public class Board {
         listCells[0] = new Go();
 
         //STAZIONI
-        for(int i = (width - 1) / 2; i < listCells.length - 1 ; i = i + (width - 1))
-            listCells[i] = new Station();
+        //primi 4 sono le stazione
+        Name[] nomi = Name.values();
+        int cntStazione = 0;
+        for(int i = (width - 1) / 2; i < listCells.length - 1 ; i = i + (width - 1)) {
+            listCells[i] = new Station(nomi[cntStazione++]);
+            if (cntStazione == 3)
+                break;
+        }
+        //toglie i 4 e salva di nuove nell'array
+        Name[] tmp = new Name[nomi.length - 4];
+        for (int i = 0; i < tmp.length; i++) {
+            tmp[i] = nomi[i + 4];
+        }
+
+        nomi = Arrays.copyOf(tmp, tmp.length);
 
         int first = numberCells %2 == 0 ? numberCells/2 : (numberCells - 1)/2;
         listCells[first] = new Parking();
         int cntName=0;
-        Name[] nomi=shuffleArray(Name.values());
-        for (int j = 0; j < listCells.length-1; j++) {
-                if (listCells[j] == null)
-                    listCells[j] = new Property(nomi[cntName++]);
-
+        //qui nell'array ci devpono essere solo le cose casuali
+        nomi=shuffleArray(nomi);
+        for (int j = 0; j < listCells.length; j++) {
+            if (listCells[j] == null)
+                listCells[j] = new Property(nomi[cntName++]);
         }
     }
-
 
 
     static Name[] shuffleArray(Name[] array)
