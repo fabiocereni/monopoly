@@ -1,7 +1,7 @@
 public class LuxuryTax extends Cell{
     @Override
     protected int signValueCell() {
-        return 0;
+        return -200;
     }
 
     @Override
