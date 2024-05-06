@@ -1,13 +1,17 @@
 public class PercentageTax extends Cell{
 
     public PercentageTax(){
-        super(Name.PERCENTAGE_TAX);
+        super("Percentage tax");
+    }
+
+
+    @Override
+    protected void action(Player player) {
+        player.setBalance(player.getBalance()*0.10*(-1));
     }
 
     @Override
-    protected int signValueCell() {
-        return 0;
+    public String getDescription() {
+        return null;
     }
-
-
 }

@@ -1,6 +1,6 @@
 public class Game {
     private static final int MIN_PLAYER = 4;
-    private static final int MIN_WIDTH_HEIGHT_BOARD = 9;
+    private static final int MIN_WIDTH_HEIGHT_BOARD =11;
     private static final int NUMBER_OF_DICE = 2;
     private static final int MAX_NUMBER_DICE = 6;
     private static final double START_AMOUNT=200;
@@ -8,7 +8,7 @@ public class Game {
     private StreamInput input = new StreamInput();
     private Board board;
     private Dice dice;
-    private Player[] listPlayers;
+    private Player[] listPlayers = new Player[MIN_PLAYER];
     private Dice[] listDice;
 
     public void startGame() {
@@ -63,7 +63,6 @@ public class Game {
         boolean isValidPlayer = false;
 //      int numberPlayer = input.ValidInput(0, "insert number of players: ", MIN_PLAYER);
 //      listPlayers = new Player[numberPlayer];
-        listPlayers = new Player[MIN_PLAYER];
 
         for (int i = 0; i < listPlayers.length; i++) {
             String name = "";
@@ -109,7 +108,7 @@ public class Game {
                 case 2:
                     lost = turn(player);
                     System.out.println();
-                    //showBoard();
+                    showBoard();
                     break;
 
                 default:
@@ -120,15 +119,18 @@ public class Game {
         return lost;
     }
 
-    private int movePlayer(Player player, int numberDice) {
+    private void movePlayer(Player player, int numberDice) {
+        //passa dal via?
         board.getListCells()[player.getPlayerPosition()].removePlayer(player);
         int totalPositionPlayer = player.getPlayerPosition() + numberDice;
         if (totalPositionPlayer > board.getListCells().length)
-            bank.transfer(player, board.getListCells()[0].getCost());
+            new Go().action(player);
+        //sposto player
         int currentPositionPlayer = (player.getPlayerPosition() + numberDice) % board.getListCells().length;
         player.setPlayerPosition(currentPositionPlayer);
         board.getListCells()[currentPositionPlayer].addPlayer(player);
-        return board.getListCells()[currentPositionPlayer].getCost();
+        //action
+        board.getListCells()[currentPositionPlayer].action(player);
     }
 
     private boolean turn(Player player) {
@@ -137,9 +139,8 @@ public class Game {
             numberDice += listDice[i].rollDice();
         }
         System.out.println(player.getPlayerName() + " is rolling the dice and the number is " + numberDice);
-        int valueOfCell = movePlayer(player, numberDice);
-        player.setBalance(valueOfCell);
-        System.out.println(player.showBalance());
+
+        movePlayer(player,numberDice);
         return player.isValidBalance();
     }
 

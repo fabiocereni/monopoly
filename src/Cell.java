@@ -3,28 +3,33 @@ import java.util.Random;
 
 public abstract class Cell {
 
-    private static final int WIDTH = 24;
-    private static final int HEIGHT = 7;
-    private Name name;
-    private final int cost;
+    protected static final int MIN_TOOL = 50;
+    protected static final int MAX_TOOL = 150;
+    private String name;
+    private String description=".";
     private Player[] listPlayers = new Player[0];
-    private int numberPlayer = 0;
+    private int cntPlayer=0;
 
-    public Cell(Name name) {
+    public Cell(String name) {
         this.name=name;
-        this.cost = signValueCell();
     }
 
-    protected abstract int signValueCell();
+    protected abstract void action(Player player);
+
+    public abstract String getDescription();
+
+    public String getName() {
+        return name;
+    }
 
     public void addPlayer(Player player) {
         if (player == null)
             return;
-        if (numberPlayer == listPlayers.length) {
+        if (cntPlayer == listPlayers.length) {
             Player[] tmp = Arrays.copyOf(listPlayers, listPlayers.length + 1);
             listPlayers = Arrays.copyOf(tmp, tmp.length);
         }
-        listPlayers[numberPlayer++] = player;
+        listPlayers[cntPlayer++] = player;
     }
 
     public void removePlayer(Player player) {
@@ -40,17 +45,16 @@ public abstract class Cell {
             }
         }
         listPlayers = Arrays.copyOf(tmp, tmp.length);
-        numberPlayer = numberPlayerTmp;
+        cntPlayer = numberPlayerTmp;
     }
 
     public Player[] getListPlayers() {
         return listPlayers;
     }
 
-    public int getCost() {
-        return cost;
-    }
 
+    //stampa la cella
+    /*
     @Override
     public String toString() {
         StringBuilder cella = new StringBuilder("");
@@ -117,5 +121,7 @@ public abstract class Cell {
 
         return cella.toString();
     }
+    */
+
 
 }

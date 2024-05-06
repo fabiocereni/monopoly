@@ -1,15 +1,19 @@
 import java.util.Random;
 
 public class Go extends Cell{
+    private static final int START_AWARE = 100;
 
     Go(){
-        super(Name.GO);
-    }
-    private static final int START_COST = 100;
-
-    protected int signValueCell() {
-        return START_COST;
+        super("Go!");
     }
 
+    @Override
+    protected void action(Player player) {
+        player.setBalance(START_AWARE);
+    }
 
+    @Override
+    public String getDescription() {
+        return null;
+    }
 }
