@@ -14,7 +14,7 @@ public abstract class Cell {
         this.name=name;
     }
 
-    protected abstract void action(Player player);
+    protected abstract void action(Player player,StreamInput input);
 
     public abstract String getDescription();
 
