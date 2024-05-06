@@ -39,7 +39,7 @@ public class Property extends Cell{
             playerOwner.setBalance(tmpTool*(-1));
             return;
         }
-
+//ciao
         player.setBalance(getTool());
         playerOwner.setBalance(getTool()*(-1));
     }
