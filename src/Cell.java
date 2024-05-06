@@ -5,12 +5,13 @@ public abstract class Cell {
 
     private static final int WIDTH = 24;
     private static final int HEIGHT = 7;
-
+    private Name name;
     private final int cost;
     private Player[] listPlayers = new Player[0];
     private int numberPlayer = 0;
 
-    public Cell() {
+    public Cell(Name name) {
+        this.name=name;
         this.cost = signValueCell();
     }
 
@@ -67,8 +68,8 @@ public abstract class Cell {
                     break;
                 case 1:
                     cella.append("|");
-                    cella.append(this.getNome());
-                    for (int j = 0; j < WIDTH - this.getNome().length() + 3; j++) {
+                    cella.append(name);
+                    for (int j = 0; j < WIDTH - name.toString().length() + 3; j++) {
                         cella.append(" ");
                     }
                     cella.append(Color.NERO);
@@ -78,7 +79,7 @@ public abstract class Cell {
                     cella.append("|");
                     String stringPaga = "Paga " + this.cost;
                     for (int j = 0; j < WIDTH - 2; j++) {
-                        if (!this.getNome().equals("Parking")) {
+                        if (!name.equals("Parking")) {
                             if (j < stringPaga.length())
                                 cella.append(stringPaga.charAt(j));
                             else
@@ -116,7 +117,5 @@ public abstract class Cell {
 
         return cella.toString();
     }
-
-    public abstract String getNome();
 
 }
