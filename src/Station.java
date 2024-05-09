@@ -1,6 +1,7 @@
 import java.util.Random;
 
-public class Station extends Cell{
+public class Station extends Cell implements IAction{
+
     private int tool;
 
     public Station(String name){
@@ -10,12 +11,14 @@ public class Station extends Cell{
     }
 
     @Override
-    protected void action(Player player) {
-        player.setBalance(tool);
+    public boolean action(Player player, StreamInput input) {
+       return Bank.transfer(player,tool);
     }
 
     @Override
     public String getDescription() {
-        return "Pay"+tool;
+        return "Pay"+tool*-1;
     }
+
+
 }

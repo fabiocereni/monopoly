@@ -5,6 +5,18 @@ public class Player {
     private double balance;
     private int playerPosition;
 
+    public void setBalance(double balance){
+        this.balance=balance;
+    }
+
+    public void transfer(double payment){
+        Bank.transfer(this,payment);
+    }
+
+    public void transfer(Player playerRicever,double payment){
+        Bank.trasfer(this,playerRicever,payment);
+    }
+
     public Player(String playerName, char playerSymbol) {
         this.playerName = playerName == null || playerName.isBlank() ? "Player idk" : playerName;
         this.playerSymbol = playerSymbol == '0' ? 'A' : playerSymbol;
@@ -12,17 +24,6 @@ public class Player {
         this.playerPosition = 0;
     }
 
-    public void setBalance(double amount) {
-        balance += amount;
-        if (isValidBalance()) {
-            System.out.println("Player lost");
-            return;
-        } else if (amount < 0) {
-            System.out.println("Withdraw " + (-1) * amount + "fr to " + playerName);
-            return;
-        }
-        System.out.println(playerName + " received " + amount + "fr from bank");
-    }
 
     public boolean isValidBalance() {
         return !(balance > 0);
@@ -62,13 +63,5 @@ public class Player {
                 '}';
     }
 
-
-//    @Override
-//    public boolean equals(Object o) {
-//        if (this == o) return true;
-//        if (o == null || getClass() != o.getClass()) return false;
-//        Player player = (Player) o;
-//        return playerSymbol == player.playerSymbol;
-//    }
 
 }

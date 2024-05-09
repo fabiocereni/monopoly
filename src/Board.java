@@ -22,10 +22,9 @@ public class Board {
     }
 
     private void initialCell() {
-        //tolgo 4 da array(nomi) go,parking,2 tax,2 jail = 10
         Random ramdom=new Random();
 
-        Name[] nomi = Name.values();
+        PropertyName[] nomi = PropertyName.values();
 
         listCells[0] = new Go();
 

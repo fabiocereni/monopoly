@@ -1,17 +1,17 @@
-public class PercentageTax extends Cell{
+public class PercentageTax extends Cell implements IAction{
+    private static final int PERCENTUAL=10;
 
     public PercentageTax(){
         super("Percentage tax");
     }
 
-
-    @Override
-    protected void action(Player player) {
-        player.setBalance(player.getBalance()*0.10*(-1));
-    }
-
     @Override
     public String getDescription() {
         return null;
+    }
+
+    @Override
+    public boolean action(Player player, StreamInput input) {
+        return Bank.transfer(player,player.getBalance()*PERCENTUAL/100*(-1));
     }
 }
