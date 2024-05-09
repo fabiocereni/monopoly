@@ -1,14 +1,9 @@
-public class LuxuryTax extends Cell{
+public class LuxuryTax extends Cell implements IAction{
 
     private static final int TAX=-200;
 
     public LuxuryTax(){
         super("Luxury tax");
-    }
-
-    @Override
-    protected void action(Player player) {
-        player.setBalance(TAX);
     }
 
     @Override
@@ -19,5 +14,10 @@ public class LuxuryTax extends Cell{
     @Override
     public String getDescription() {
         return "Paga"+ Math.abs(TAX);
+    }
+
+    @Override
+    public boolean action(Player player, StreamInput input) {
+        return Bank.transfer(player,TAX);
     }
 }

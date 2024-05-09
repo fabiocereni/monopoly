@@ -3,10 +3,17 @@ public class Player {
     private String playerName;
     private char playerSymbol;
     private double balance;
-    private int playerPosition;
+
+    private int[] countPropertyColor=new int[ColorCell.values().length];
+
+    //private int playerPosition;
 
     public void setBalance(double balance){
         this.balance=balance;
+    }
+
+    private void addProperty(ColorCell coloreBuy){
+        countPropertyColor[coloreBuy.ordinal()]++;
     }
 
     public void transfer(double payment){
