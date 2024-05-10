@@ -1,27 +1,38 @@
+import java.util.Arrays;
+import java.util.Objects;
+
 public class Player {
 
+    private boolean isFree=true;
+    private int cntTurnPrision;
     private String playerName;
     private char playerSymbol;
     private double balance;
 
+
+
     private int[] countPropertyColor=new int[ColorCell.values().length];
 
-    //private int playerPosition;
+    private int playerPosition;
 
     public void setBalance(double balance){
         this.balance=balance;
     }
 
-    private void addProperty(ColorCell coloreBuy){
-        countPropertyColor[coloreBuy.ordinal()]++;
+    public void addProperty(ColorCell coloreBuy){
+        countPropertyColor[coloreBuy.ordinal()] += 1;
     }
 
-    public void transfer(double payment){
-        Bank.transfer(this,payment);
+    public boolean getIsFree() {
+        return isFree;
     }
 
-    public void transfer(Player playerRicever,double payment){
-        Bank.trasfer(this,playerRicever,payment);
+    public void setIsFree(boolean free) {
+        isFree = free;
+    }
+
+    public int getCntTurnPrision() {
+        return cntTurnPrision;
     }
 
     public Player(String playerName, char playerSymbol) {
@@ -30,12 +41,6 @@ public class Player {
         this.balance = 0;
         this.playerPosition = 0;
     }
-
-
-    public boolean isValidBalance() {
-        return !(balance > 0);
-    }
-
     public void setPlayerPosition(int playerPosition) {
         this.playerPosition = playerPosition;
     }
@@ -45,7 +50,7 @@ public class Player {
     }
 
     public String showBalance() {
-        return "Balance of " + playerName + " is " + balance;
+        return "Balance of " + playerName + " is " + getBalance();
     }
 
     public String getPlayerName() {
@@ -58,6 +63,14 @@ public class Player {
 
     public int getPlayerPosition() {
         return playerPosition;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Player player = (Player) o;
+        return playerSymbol == player.playerSymbol && Double.compare(balance, player.balance) == 0 && playerPosition == player.playerPosition && Objects.equals(playerName, player.playerName) && Arrays.equals(countPropertyColor, player.countPropertyColor);
     }
 
     @Override

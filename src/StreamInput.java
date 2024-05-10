@@ -1,3 +1,4 @@
+import java.util.Locale;
 import java.util.Scanner;
 
 public class StreamInput {
@@ -37,12 +38,10 @@ public class StreamInput {
 
     public boolean getBoolean(String msg){
         System.out.print(msg);
-        String string = "";
-        do {
-            string = input.nextLine().trim();
-            if (string.isEmpty())
-                System.out.print("Not valid, only one character needs to be entered, Retry: ");
-        } while (string.isEmpty());
-        return string.equals("y");
+        while (!input.hasNextBoolean()) {
+            System.out.print("You have to put an boolean(true,false), Retry: ");
+            input.nextLine();
+        }
+        return input.nextBoolean();
     }
 }

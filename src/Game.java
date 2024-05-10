@@ -1,11 +1,13 @@
 import java.util.ArrayList;
 
 public class Game {
-    private static final int MIN_PLAYER = 4;
+    private static final int MIN_PLAYER = 2;
     private static final int MIN_WIDTH_HEIGHT_BOARD =11;
     private static final int NUMBER_OF_DICE = 2;
     private static final int MAX_NUMBER_DICE = 6;
-    private static final double START_AMOUNT=200;
+    private static final double START_AMOUNT=2000;
+
+    private static final double PRISION_FEE=50;
     private Bank bank = new Bank();
     private StreamInput input = new StreamInput();
     private Board board;
@@ -13,7 +15,6 @@ public class Game {
 
     private ArrayList<Player> listPlayer=new ArrayList<>();
     private Dice[] listDice;
-
     public void startGame() {
 
         createBoard();
@@ -25,10 +26,10 @@ public class Game {
         System.out.println();
 
         //continua finche solo 1 player nell'array
-        for(int i=0;listPlayer.size()-1 > 1;i++){
+        for(int i=0;listPlayer.size() > 1;i++){
             if(i==listPlayer.size())//se arriva al ultimo player lo faccio tornare al primo
                 i=0;
-            if(menu(listPlayer.get(i))) {
+            if(!menu(listPlayer.get(i))) {
                 System.out.println("Player" + listPlayer.get(i).getPlayerName() + "eliminato!");
                 listPlayer.remove(i);
             }
@@ -40,7 +41,7 @@ public class Game {
 //      int width = input.ValidInput(0, "Insert the width of the board: ", MIN_WIDTH_HEIGHT_BOARD);
 //      int height = input.ValidInput(0, "Insert the height of the board: ", MIN_WIDTH_HEIGHT_BOARD);
 //      board = new Board(width, height);
-        board = new Board(MIN_WIDTH_HEIGHT_BOARD, MIN_WIDTH_HEIGHT_BOARD);
+        board = new Board();
     }
 
     private void createDice() {
@@ -67,9 +68,9 @@ public class Game {
                 isValidPlayer = isUniqSymbol(symbol);
             } while (isValidPlayer);
             listPlayer.add(new Player(name,symbol));
-            bank.transfer(listPlayer.get(i), START_AMOUNT);
+            Bank.transfer(listPlayer.get(i), START_AMOUNT);
             //metto utente nella prima cella
-            board.getListCells()[listPlayer.get(i).getPlayerPosition()].addPlayer(listPlayer.get(i));
+            board.getListCell().get(listPlayer.get(i).getPlayerPosition()).addPlayer(listPlayer.get(i));
             System.out.println();
         }
 
@@ -79,7 +80,7 @@ public class Game {
     }
 
     private void showBoard() {
-        System.out.print(board.toString());
+        System.out.print(board);
     }
 
     private boolean menu(Player player) {
@@ -114,21 +115,32 @@ public class Game {
     }
 
     private boolean movePlayer(Player player, int numberDice) {
+        //è in prigone?
+        if(!player.getIsFree()){
+            if(player.getCntTurnPrision()>3)
+                return Bank.transfer(player,PRISION_FEE);
+            int firstNumber=dice.rollDice();
+            int secondNumber=dice.rollDice();
+            if(secondNumber==firstNumber){//è libero
+                player.setIsFree(true);
+                return movePlayer(player,firstNumber+secondNumber);
+            }//non libero
+            return true;
+        }
         //passa dal via?
-        board.getListCells()[player.getPlayerPosition()].removePlayer(player);
+        board.getListCell().get(player.getPlayerPosition()).removePlayer(player);
         int totalPositionPlayer = player.getPlayerPosition() + numberDice;
-        if (totalPositionPlayer > board.getListCells().length)
-            new Go().action(player);
+        if (totalPositionPlayer > board.getListCell().size())
+            new Go().action(player, input);
         //sposto player
-        int currentPositionPlayer = (player.getPlayerPosition() + numberDice) % board.getListCells().length;
+        int currentPositionPlayer = (player.getPlayerPosition() + numberDice) % board.getListCell().size();
         player.setPlayerPosition(currentPositionPlayer);
-        board.getListCells()[currentPositionPlayer].addPlayer(player);
+        board.getListCell().get(currentPositionPlayer).addPlayer(player);
         //action se devo farla
-        if(board.getListCells()[currentPositionPlayer] instanceof IAction)
-            return ((IAction) board.getListCells()[currentPositionPlayer]).action(player,input);
+        if(board.getListCell().get(currentPositionPlayer) instanceof Action)
+            return ((Action) board.getListCell().get(currentPositionPlayer)).action(player, input);
         return true;
     }
-
     private boolean turn(Player player) {
         int numberDice = 0;
         for (int i = 0; i < listDice.length; i++) {
@@ -136,8 +148,7 @@ public class Game {
         }
         System.out.println(player.getPlayerName() + " is rolling the dice and the number is " + numberDice);
 
-        movePlayer(player,numberDice);
-        return player.isValidBalance();
+        return movePlayer(player,numberDice);
     }
 
     private boolean isUniqSymbol(char symbol) {

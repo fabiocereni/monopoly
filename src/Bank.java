@@ -2,7 +2,7 @@ public class Bank {
 
     private static double balance = 1000000;
 
-    public static boolean trasfer(Player playerPagante,Player playerRicevente,double amount){
+    public static boolean transfer(Player playerPagante,Player playerRicevente,double amount){
         if(playerPagante==null || playerRicevente==null)
             return false;
         //il pagante non ha abbastanza soldi trasferisce quello che ha
@@ -23,12 +23,14 @@ public class Bank {
     public static boolean transfer(Player player, double amount) {
         if (player == null)
             return false;
-        if(player.isValidBalance()){
+        //se deve soldi alla banca controllo se è valido il player
+        if(amount<0 && player.getBalance()<(balance*-1)){
+            balance += player.getBalance();
             System.out.println("Player lost!");
             return false;
         }
 
-        balance += -1 * amount;
+        balance += amount;
         player.setBalance(player.getBalance()+amount);
         return true;
     }

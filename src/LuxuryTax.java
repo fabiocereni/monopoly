@@ -1,9 +1,9 @@
-public class LuxuryTax extends Cell implements IAction{
+public class LuxuryTax extends Cell implements Action {
 
     private static final int TAX=-200;
 
-    public LuxuryTax(){
-        super("Luxury tax");
+    public LuxuryTax() {
+        super("LUXURY TAX");
     }
 
     @Override
@@ -13,7 +13,7 @@ public class LuxuryTax extends Cell implements IAction{
 
     @Override
     public String getDescription() {
-        return "Paga"+ Math.abs(TAX);
+        return "Paga"+ TAX*-1;
     }
 
     @Override

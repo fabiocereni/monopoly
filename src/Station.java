@@ -1,23 +1,26 @@
 import java.util.Random;
 
-public class Station extends Cell implements IAction{
+public class Station extends Cell implements Action {
 
-    private int tool;
+    private int stationCost;
 
-    public Station(String name){
-        super(name);
-        Random random=new Random();
-        tool= random.nextInt(MIN_TOOL,MAX_TOOL+1)*(-1);
+    public Station(String nameCell) {
+        super(nameCell);
+        stationCost = new Random().nextInt(MIN_TOOL, MAX_TOOL + 1) * (-1);
     }
 
     @Override
     public boolean action(Player player, StreamInput input) {
-       return Bank.transfer(player,tool);
+       return Bank.transfer(player,stationCost);
+    }
+
+    public int getStationCost() {
+        return stationCost;
     }
 
     @Override
     public String getDescription() {
-        return "Pay"+tool*-1;
+        return "Pay "+ stationCost * -1;
     }
 
 

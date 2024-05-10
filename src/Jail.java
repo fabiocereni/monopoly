@@ -1,15 +1,16 @@
-public class Jail extends Cell{
-    public Jail(){
-        super("Jail");
-    }
+import java.util.ArrayList;
 
-    @Override
-    protected void action(Player player) {
-        return;
+public class Jail extends Cell{
+
+    // lista dei player che sono in prigione
+    private ArrayList<Player> listPlayerInJail = new ArrayList<>();
+    public Jail(){
+        super("JAIL");
     }
 
     @Override
     public String getDescription() {
         return null;
     }
+
 }

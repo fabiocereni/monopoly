@@ -1,8 +1,8 @@
-public class PercentageTax extends Cell implements IAction{
+public class PercentageTax extends Cell implements Action {
     private static final int PERCENTUAL=10;
 
     public PercentageTax(){
-        super("Percentage tax");
+        super("PERCENTAGE TAX");
     }
 
     @Override

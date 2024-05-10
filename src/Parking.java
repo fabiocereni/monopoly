@@ -1,7 +1,7 @@
 public class Parking extends Cell{
 
      public Parking(){
-         super("Parking");
+         super("PARKING");
      }
     @Override
     public String getDescription() {
