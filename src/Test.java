@@ -6,5 +6,4 @@ public class Test {
         game.startGame();
 
     }
-
 }
