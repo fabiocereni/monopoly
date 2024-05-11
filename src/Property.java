@@ -1,27 +1,147 @@
 import java.util.Random;
+import java.util.stream.Stream;
 
-public class Property extends Cell{
+public class Property extends Cell implements Action{
+    private final static int MIN_SITE=150;
+    private final static int MAX_SITE=500;
 
-    private Name name;
-    private static final int MIN_COST = 50;
-    private static final int MAX_COST = 150;
+    private final static int MIN_COST_HOUSE=75;
+    private final static int MIN_COST_HOTEL=95;
+    private final static int MAX_COST_HOTEL=125;
+    private final static int MAX_COST_HOUSE=175;
 
-    public Property(Name name){
-        this.name=name;
+    private final static int HOUSE_MULTIPLY=15;
+    private final static int HOTEL_MULTIPLY=100;
+    private PropertyName tipoCella;
+
+    private int tool,siteCost,costHouse,costHotel;
+    private Player playerOwner;
+    private int cntHotel=0,cntHouse=0;
+
+    private int getTool() {
+        return tool+cntHotel*HOTEL_MULTIPLY+cntHouse*HOUSE_MULTIPLY;
+    }
+
+    public Property(PropertyName tipoCella) {
+        super(tipoCella);
+        Random random=new Random();
+        this.tipoCella = tipoCella;
+        //inizializzo costi
+        tool= (random.nextInt(MAX_TOOL-MIN_TOOL+1)+MIN_TOOL)*-1;
+        siteCost= (random.nextInt(MAX_SITE-MIN_SITE+1)+MIN_SITE)*-1;
+        costHotel=(random.nextInt(MAX_COST_HOTEL-MIN_COST_HOTEL+1)+MIN_COST_HOTEL)*-1;
+        costHouse=(random.nextInt(MAX_COST_HOUSE-MIN_COST_HOUSE+1)+MIN_COST_HOUSE)*-1;
     }
 
     @Override
-    protected int signValueCell() {
-        return new Random().nextInt(MIN_COST, MAX_COST + 1) * (-1);
+    public String getDescription() {
+        return "Pay"+getTool();
     }
 
-    @Override
-    public String getNome() {
-        return "" + name;
+    public String getSiteCost(){
+        if(playerOwner==null)
+            return "For site pay:"+siteCost;
+        else
+            return "Site of:"+playerOwner.getPlayerName();
     }
 
+    public String getPlayerOwner() {
+        return playerOwner.getPlayerName();
+    }
+
+    public int getCostHouse() {
+        return costHouse;
+    }
+
+    public int getCostHotel() {
+        return costHotel;
+    }
+
+    public boolean isFree(){
+        return playerOwner==null;
+    }
+
+
     @Override
-    public String toString() {
-        return super.toString();
+    public boolean action(Player player,StreamInput input) {//action=true => ok , false=> eliminato
+        if(player==null)
+            return false;
+        //di nessuno
+        if(playerOwner == null && input.getBoolean("Insert if do you want buy it(true/false):")){
+            //ha comprato
+            sell(player);
+            return Bank.transfer(player,siteCost);
+        }else if(playerOwner==null) //non compra
+            return Bank.transfer(player, getTool());
+        //mia
+        if(playerOwner.equals(player)){//mia
+            menuBuild(input,player);
+            return true;
+        }
+
+        //di una persona
+        return Bank.transfer(player,playerOwner,getTool());
+    }
+
+    public void menuBuild(StreamInput input,Player playerSrc){
+        int option = 0;
+        do {
+            System.out.println("Menu game: ");
+            System.out.println("1 - build house");
+            System.out.println("2 - build hotel");
+            System.out.println("3 - exit");
+            option = input.getInt("Insert your option: ");
+
+            switch (option) {
+                case 1://costruisco casa
+                    if(canBuild(playerSrc))
+                        cntHouse++;
+                    if(cntHouse==4){
+                        System.out.println("Numero max casa raggiunto");
+                        break;
+                    }
+                    break;
+                case 2://costruisco hotel
+                    if(cntHouse==4 && cntHotel==0){
+                        cntHotel=1;
+                        cntHouse=0;
+                    }
+                    System.out.println("Non hai 4 case o hai già un albergo");
+                    break;
+                case 3:
+                    return;
+                default:
+                    System.out.println("Not valid, Retry");
+            }
+        } while(option != 3);
+    }
+
+
+    public void sell(Player playerIn){
+        if(playerIn==null)
+            return;
+        //controllo se il player ha abbastanza soldi
+        if(playerIn.getBalance()<siteCost){
+            System.out.println("non hai abbastanza soldi!");
+            return;
+        }
+        //vendo
+        Bank.transfer(playerIn,siteCost);
+        playerIn.addProperty(this.tipoCella.getColorCell());
+        playerOwner=playerIn;
+    }
+
+    public boolean canBuild(Player playerIn){
+        return false;
+    }
+
+    public void eliminatePlayer(){
+        playerOwner=null;
+        cntHotel=0;
+        cntHouse=0;
+    }
+
+    public PropertyName getTipoCella() {
+        return tipoCella;
     }
 }

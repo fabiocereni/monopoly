@@ -1,16 +1,22 @@
 import java.util.Random;
 
-public class Go extends Cell{
+public class Go extends Cell implements Action {
+    private static final int START_AWARE = 100;
 
-    private static final int START_COST = 100;
-
-    protected int signValueCell() {
-        return START_COST;
+    Go(){
+        super("G0");
     }
 
     @Override
-    public String getNome() {
-        return "Go";
+    public String getDescription() {
+        return null;
     }
 
+    @Override
+    public boolean action(Player player, StreamInput input) {
+        if (player == null)
+            return false;
+        player.setBalance(START_AWARE);
+        return true;
+    }
 }

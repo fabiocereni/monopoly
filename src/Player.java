@@ -1,9 +1,39 @@
+import java.util.Arrays;
+import java.util.Objects;
+
 public class Player {
 
+    private boolean isFree=true;
+    private int cntTurnPrision;
     private String playerName;
     private char playerSymbol;
     private double balance;
+
+
+
+    private int[] countPropertyColor=new int[ColorCell.values().length];
+
     private int playerPosition;
+
+    public void setBalance(double balance){
+        this.balance=balance;
+    }
+
+    public void addProperty(ColorCell coloreBuy){
+        countPropertyColor[coloreBuy.ordinal()] += 1;
+    }
+
+    public boolean getIsFree() {
+        return isFree;
+    }
+
+    public void setIsFree(boolean free) {
+        isFree = free;
+    }
+
+    public int getCntTurnPrision() {
+        return cntTurnPrision;
+    }
 
     public Player(String playerName, char playerSymbol) {
         this.playerName = playerName == null || playerName.isBlank() ? "Player idk" : playerName;
@@ -11,23 +41,6 @@ public class Player {
         this.balance = 0;
         this.playerPosition = 0;
     }
-
-    public void setBalance(double amount) {
-        balance += amount;
-        if (isValidBalance()) {
-            System.out.println("Player lost");
-            return;
-        } else if (amount < 0) {
-            System.out.println("Withdraw " + (-1) * amount + "fr to " + playerName);
-            return;
-        }
-        System.out.println(playerName + " received " + amount + "fr from bank");
-    }
-
-    public boolean isValidBalance() {
-        return !(balance > 0);
-    }
-
     public void setPlayerPosition(int playerPosition) {
         this.playerPosition = playerPosition;
     }
@@ -37,7 +50,7 @@ public class Player {
     }
 
     public String showBalance() {
-        return "Balance of " + playerName + " is " + balance;
+        return "Balance of " + playerName + " is " + getBalance();
     }
 
     public String getPlayerName() {
@@ -53,6 +66,14 @@ public class Player {
     }
 
     @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Player player = (Player) o;
+        return playerSymbol == player.playerSymbol && Double.compare(balance, player.balance) == 0 && playerPosition == player.playerPosition && Objects.equals(playerName, player.playerName) && Arrays.equals(countPropertyColor, player.countPropertyColor);
+    }
+
+    @Override
     public String toString() {
         return "Player{" +
                 "playerName='" + playerName + '\'' +
@@ -62,13 +83,5 @@ public class Player {
                 '}';
     }
 
-
-//    @Override
-//    public boolean equals(Object o) {
-//        if (this == o) return true;
-//        if (o == null || getClass() != o.getClass()) return false;
-//        Player player = (Player) o;
-//        return playerSymbol == player.playerSymbol;
-//    }
 
 }

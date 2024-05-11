@@ -1,17 +1,10 @@
 public class Parking extends Cell{
 
+     public Parking(){
+         super("PARKING");
+     }
     @Override
-    protected int signValueCell() {
-        return 0;
-    }
-
-    @Override
-    public String getNome() {
-        return "Parking";
-    }
-
-    @Override
-    public String toString() {
-        return super.toString();
+    public String getDescription() {
+        return null;
     }
 }

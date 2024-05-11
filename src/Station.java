@@ -1,19 +1,27 @@
-public class Station extends Cell{
+import java.util.Random;
 
-    private Name name;
+public class Station extends Cell implements Action {
 
-    public Station(Name name){
-        this.name=name;
-    }
+    private int stationCost;
 
-
-    @Override
-    protected int signValueCell() {
-        return 0;
+    public Station(String nameCell) {
+        super(nameCell);
+        stationCost = new Random().nextInt(MIN_TOOL, MAX_TOOL + 1) * (-1);
     }
 
     @Override
-    public String getNome() {
-        return "Stazione";
+    public boolean action(Player player, StreamInput input) {
+       return Bank.transfer(player,stationCost);
     }
+
+    public int getStationCost() {
+        return stationCost;
+    }
+
+    @Override
+    public String getDescription() {
+        return "Pay "+ stationCost * -1;
+    }
+
+
 }

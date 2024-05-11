@@ -1,79 +1,244 @@
-import java.util.Arrays;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 public class Board {
 
-    private int width;
-    private int height;
-    private int numberCells;
-    private Cell[] listCells;
+    private static final int START_COUNT_CELL_BELOW = 10;
+    private static final int START_COUNT_CELL_UP = 20;
+    private static final int START_COUNT_CELL_SX = START_COUNT_CELL_UP - 1;
+    private static final int START_COUNT_CELL_DX = START_COUNT_CELL_UP + 11;
+    private static final int JAIL_POSITION=10;
 
-    public Board(int width, int height) {
-        this.width = width < 3 ? 5 : width;
-        this.height = height < 3 ? 5 : height;
-        numberCells = width * 2 + (height - 2) * 2;
-        listCells = new Cell[numberCells];
-        initialCell();
+    private static final int WIDTH_CELL = 23;
+    private static final int HEIGHT_CELL = 7;
+
+    private static final int WIDTH = 11;
+    private static final int HEIGHT = WIDTH - 2;
+
+    private ArrayList<Cell> listCell = new ArrayList<>();
+
+    public Board() {
+        inizializzaCelle();
     }
 
-    private void initialCell() {
-
-        listCells[0] = new Go();
-
-        //STAZIONI
-        //primi 4 sono le stazione
-        Name[] nomi = Name.values();
-        int cntStazione = 0;
-        for(int i = (width - 1) / 2; i < listCells.length - 1 ; i = i + (width - 1)) {
-            listCells[i] = new Station(nomi[cntStazione++]);
-            if (cntStazione == 3)
-                break;
+    // inizializzo le celle
+    private void inizializzaCelle() {
+        int totalNumberCell = WIDTH * 2 + HEIGHT * 2;
+        // creo dimensione arraylist
+        for (int i = 0; i < totalNumberCell; i++) {
+            listCell.add(null);
         }
-        //toglie i 4 e salva di nuove nell'array
-        Name[] tmp = new Name[nomi.length - 4];
-        for (int i = 0; i < tmp.length; i++) {
-            tmp[i] = nomi[i + 4];
+        // posiziono le celle
+        listCell.set(0, new Go());
+        listCell.set(JAIL_POSITION, new Jail());
+        listCell.set(30, new GoToJail());
+        listCell.set(20, new Parking());
+
+        // posiziono le stazioni
+        ArrayList<Cell> tmpListStation = new ArrayList<>();
+        tmpListStation.add(new Station("STAZIONE SUD"));
+        tmpListStation.add(new Station("STAZIONE OVEST"));
+        tmpListStation.add(new Station("STAZIONE NORD"));
+        tmpListStation.add(new Station("STAZIONE EST"));
+        int startPosizionStation = 5;
+        for (int i = 0; i < tmpListStation.size(); i++) {
+            listCell.set(startPosizionStation, tmpListStation.get(i));
+            startPosizionStation += 10;
         }
 
-        nomi = Arrays.copyOf(tmp, tmp.length);
+        // posiziono le tasse e proprieta
+        ArrayList<Cell> tmpList = new ArrayList<>();
+        tmpList.add(new LuxuryTax());
+        tmpList.add(new PercentageTax());
+        for (int i = 0; i < PropertyName.values().length; i++) {
+            tmpList.add(new Property(PropertyName.values()[i]));
+        }
+        for (int i = 0; i < 6; i++) {
+            tmpList.add(new Useless());
+        }
+        // shuffle array cosi' li disordino
+        Collections.shuffle(tmpList);
 
-        int first = numberCells %2 == 0 ? numberCells/2 : (numberCells - 1)/2;
-        listCells[first] = new Parking();
-        int cntName=0;
-        //qui nell'array ci devpono essere solo le cose casuali
-        nomi=shuffleArray(nomi);
-        for (int j = 0; j < listCells.length; j++) {
-            if (listCells[j] == null)
-                listCells[j] = new Property(nomi[cntName++]);
+
+        // unisco le proprieta con le altre
+        int count = 0;
+        for (int i = 0; i < listCell.size(); i++) {
+            if (listCell.get(i) == null)
+                listCell.set(i, tmpList.get(count++));
         }
     }
 
-
-    static Name[] shuffleArray(Name[] array)
-    {
-        Random rand = new Random();
-
-        for (int i = 0; i < array.length; i++) {
-            int randomIndexToSwap = rand.nextInt(array.length);
-            Name temp = array[randomIndexToSwap];
-            array[randomIndexToSwap] = array[i];
-            array[i] = temp;
-        }
-        return array;
-    }
-
-    public Cell[] getListCells() {
-        return listCells;
+    public ArrayList<Cell> getListCell() {
+        return listCell;
     }
 
     @Override
-    public String toString(){
-        String tabella = "";
-        for (Cell x : listCells){
-            tabella += x+ "\n";
-        }
-        return tabella;
+    public String toString() {
+        StringBuilder board = new StringBuilder();
+
+        // prima riga le celle partono da 20 fino a 30
+        board.append(createLineOnTopBoard(START_COUNT_CELL_UP));
+
+
+        // colonne laterali
+        board.append(createLineOnLateralBoard(START_COUNT_CELL_DX, START_COUNT_CELL_SX));
+
+        // ultima riga le celle partono da 10 fino a 0
+        board.append(createLineOnBelowBoard(START_COUNT_CELL_BELOW));
+
+        return board.toString();
     }
+
+    // crea la linea sopra
+    private String createLineOnTopBoard(int countForCell) {
+        StringBuilder board = new StringBuilder();
+        board.append("-".repeat(WIDTH_CELL * WIDTH)).append("\n");
+        for (int i = 0; i < HEIGHT_CELL - 2; i++) {
+            // SE RIGA DEL NOME
+            if (i == 0) {
+                for (int j = 0; j < WIDTH; j++) {
+                    board.append("|");
+                    if (listCell.get(countForCell) instanceof Property) {
+                        board.append(((Property) listCell.get(countForCell)).getTipoCella().getColorCell().getColor()).append(listCell.get(countForCell).getNameCell()).append(ColorCell.NERO.getColor());
+                    } else {
+                        board.append(listCell.get(countForCell).getNameCell());
+                    }
+                    int lunghezzaNome = listCell.get(countForCell).getNameCell().length();
+                    board.append(" ".repeat(WIDTH_CELL - 2 - lunghezzaNome));
+                    countForCell++;
+                    board.append("|");
+                }
+            }
+            // PER I COSTI FARE UN ALTRO IF
+            // PER I GIOCATORI UN ALTRO IF
+            else if (i == 4) {
+                countForCell = START_COUNT_CELL_UP;
+                for (int j = 0; j < WIDTH; j++) {
+                    if (!listCell.get(countForCell).getListPlayerInCell().isEmpty()) {
+                        String nomi = "";
+                        for (int k = 0; k < listCell.get(countForCell).getListPlayerInCell().size(); k++) {
+                            nomi += listCell.get(countForCell).getListPlayerInCell().get(k).getPlayerSymbol() + " ";
+                        }
+                        board.append("|").append(nomi).append(" ".repeat(WIDTH_CELL - 2 - nomi.length())).append("|");
+                    } else {
+                        board.append("|").append(" ".repeat(WIDTH_CELL - 2)).append("|");
+                    }
+                    countForCell++;
+                }
+            } else if (i != 4 && i != 0){
+                for (int j = 0; j < WIDTH; j++) {
+                    board.append("|").append(" ".repeat(WIDTH_CELL - 2)).append("|");
+                }
+            }
+            board.append("\n");
+        }
+        board.append("-".repeat(WIDTH_CELL * WIDTH)).append("\n");
+        return board.toString();
+    }
+
+    // crea la linea sotto
+    private String createLineOnBelowBoard(int countForCell) {
+        StringBuilder board = new StringBuilder();
+        board.append("-".repeat(WIDTH_CELL * WIDTH)).append("\n");
+        for (int i = 0; i < HEIGHT_CELL - 2; i++) {
+            // SE RIGA DEL NOME
+            if (i == 0) {
+                for (int j = 0; j < WIDTH; j++) {
+                    board.append("|");
+                    if (listCell.get(countForCell) instanceof Property) {
+                        board.append(((Property) listCell.get(countForCell)).getTipoCella().getColorCell().getColor()).append(listCell.get(countForCell).getNameCell()).append(ColorCell.NERO.getColor());
+                    } else {
+                        board.append(listCell.get(countForCell).getNameCell());
+                    }
+                    int lunghezzaNome = listCell.get(countForCell).getNameCell().length();
+                    board.append(" ".repeat(WIDTH_CELL - 2 - lunghezzaNome));
+                    countForCell--;
+                    board.append("|");
+                }
+            }
+            // PER I COSTI FARE UN ALTRO IF
+            // PER I GIOCATORI UN ALTRO IF
+            else if (i == 4) {
+                countForCell = START_COUNT_CELL_BELOW;
+                for (int j = 0; j < WIDTH; j++) {
+                    if (!listCell.get(countForCell).getListPlayerInCell().isEmpty()) {
+                        String nomi = "";
+                        for (int k = 0; k < listCell.get(countForCell).getListPlayerInCell().size(); k++) {
+                            nomi += listCell.get(countForCell).getListPlayerInCell().get(k).getPlayerSymbol() + " ";
+                        }
+                        board.append("|").append(nomi).append(" ".repeat(WIDTH_CELL - 2 - nomi.length())).append("|");
+                    } else {
+                        board.append("|").append(" ".repeat(WIDTH_CELL - 2)).append("|");
+                    }
+                    countForCell--;
+                }
+            } else if (i != 4 && i != 0){
+                for (int j = 0; j < WIDTH; j++) {
+                    board.append("|").append(" ".repeat(WIDTH_CELL - 2)).append("|");
+                }
+            }
+            board.append("\n");
+        }
+        board.append("-".repeat(WIDTH_CELL * WIDTH)).append("\n");
+        return board.toString();
+    }
+
+    private String createLineOnLateralBoard(int countDx, int countSx) {
+        StringBuilder board = new StringBuilder();
+        for (int i = 0; i < HEIGHT; i++) {
+            for (int j = 0; j < HEIGHT_CELL - 2; j++) {
+                board.append("|");
+                // SE PRIMA RIGA STAMPA NOME CELLA
+                if (j == 0) {
+                    if (listCell.get(countSx) instanceof Property) {
+                        board.append(((Property) listCell.get(countSx)).getTipoCella().getColorCell().getColor()).append(listCell.get(countSx).getNameCell()).append(ColorCell.NERO.getColor());
+                    } else {
+                        board.append(listCell.get(countSx).getNameCell());
+                    }
+                    int lunghezzaNomeSx = listCell.get(countSx).getNameCell().length();
+                    board.append(" ".repeat(WIDTH_CELL - 2 - lunghezzaNomeSx)).append("|").append(" ".repeat(WIDTH_CELL * (WIDTH - 2))).append("|");
+
+                    if (listCell.get(countDx) instanceof Property) {
+                        board.append(((Property) listCell.get(countDx)).getTipoCella().getColorCell().getColor()).append(listCell.get(countDx).getNameCell()).append(ColorCell.NERO.getColor());
+                    } else {
+                        board.append(listCell.get(countDx).getNameCell());
+                    }
+                    int lunghezzaNomeDx = listCell.get(countDx).getNameCell().length();
+                    board.append(" ".repeat(WIDTH_CELL - 2 - lunghezzaNomeDx)).append("|\n");
+
+                } else if (j == 4) {
+                    if (!listCell.get(countSx).getListPlayerInCell().isEmpty()) {
+                        String nomi = "";
+                        for (int k = 0; k < listCell.get(countSx).getListPlayerInCell().size(); k++) {
+                            nomi += listCell.get(countSx).getListPlayerInCell().get(k).getPlayerSymbol() + " ";
+                        }
+                        board.append(nomi).append(" ".repeat(WIDTH_CELL - 2 - nomi.length())).append("|").append(" ".repeat(WIDTH_CELL * (WIDTH - 2))).append("|");
+                    } else {
+                        board.append(" ".repeat(WIDTH_CELL - 2)).append("|").append(" ".repeat(WIDTH_CELL * (WIDTH - 2))).append("|");
+                    }
+                    countSx--;
+                    if (!listCell.get(countDx).getListPlayerInCell().isEmpty()) {
+                        String nomi = "";
+                        for (int k = 0; k < listCell.get(countDx).getListPlayerInCell().size(); k++) {
+                            nomi += listCell.get(countDx).getListPlayerInCell().get(k).getPlayerSymbol() + " ";
+                        }
+                        board.append(nomi).append(" ".repeat(WIDTH_CELL - 2 - nomi.length())).append("|\n");
+                    } else {
+                        board.append(" ".repeat(WIDTH_CELL - 2)).append("|\n");
+                    }
+                    countDx++;
+
+                } else if (j != 4 && j != 0){
+                    // FARE MODIFICHE PER AGGIUNGERE COSTO...
+                    board.append(" ".repeat(WIDTH_CELL - 2)).append("|").append(" ".repeat(WIDTH_CELL * (WIDTH - 2))).append("|"); // parte sx
+                    board.append(" ".repeat(WIDTH_CELL - 2)).append("|\n"); // parte dx
+                }
+            }
+            if (i != HEIGHT - 1)
+                board.append("-".repeat(WIDTH_CELL)).append(" ".repeat(WIDTH_CELL * (WIDTH - 2))).append("-".repeat(WIDTH_CELL)).append("\n");
+        }
+        return board.toString();
+    }
+
+
 
 }

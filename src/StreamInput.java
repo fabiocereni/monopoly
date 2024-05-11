@@ -1,3 +1,4 @@
+import java.util.Locale;
 import java.util.Scanner;
 
 public class StreamInput {
@@ -35,4 +36,12 @@ public class StreamInput {
         return tmp;
     }
 
+    public boolean getBoolean(String msg){
+        System.out.print(msg);
+        while (!input.hasNextBoolean()) {
+            System.out.print("You have to put an boolean(true,false), Retry: ");
+            input.nextLine();
+        }
+        return input.nextBoolean();
+    }
 }
