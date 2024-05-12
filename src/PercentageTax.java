@@ -1,13 +1,17 @@
-public class PercentageTax extends Cell{
+public class PercentageTax extends Cell implements Action {
+    private static final int PERCENTUAL=10;
 
     public PercentageTax(){
-        super(Name.PERCENTAGE_TAX);
+        super("PERCENTAGE TAX");
     }
 
     @Override
-    protected int signValueCell() {
-        return 0;
+    public String getDescription() {
+        return "";
     }
 
-
+    @Override
+    public boolean action(Player player, StreamInput input) {
+        return Bank.transfer(player,player.getBalance()*PERCENTUAL/100*(-1));
+    }
 }
