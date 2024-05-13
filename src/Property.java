@@ -68,8 +68,8 @@ public class Property extends Cell implements Action, IProperty{
     public boolean action(Player player,StreamInput input) {//action=true => ok , false=> eliminato
         if(player==null)
             return false;
-        //di nessuno
-        if(playerOwner == null && input.getBoolean("Insert if do you want buy it(true/false):")){
+        //di nessuno controllo se utente ha soldi
+        if(playerOwner == null && player.getBalance()>siteCost && input.getBoolean("Insert if do you want buy it(true/false):")){
             //ha comprato
             sell(player);
             playerOwner = player;
@@ -96,8 +96,8 @@ public class Property extends Cell implements Action, IProperty{
             option = input.getInt("Insert your option: ");
 
             switch (option) {
-                case 1://costruisco casa
-                    if(canBuild(playerSrc))
+                case 1://costruisco casa se ha soldi può
+                    if(canBuild(playerSrc) && playerSrc.getBalance()>this.costHouse)
                         cntHouse++;
                     if(cntHouse==4){
                         System.out.println("Numero max casa raggiunto");
@@ -105,7 +105,7 @@ public class Property extends Cell implements Action, IProperty{
                     }
                     break;
                 case 2://costruisco hotel
-                    if(cntHouse==4 && cntHotel==0){
+                    if(cntHouse==4 && cntHotel==0 && playerSrc.getBalance()>this.costHotel){
                         cntHotel=1;
                         cntHouse=0;
                     }
