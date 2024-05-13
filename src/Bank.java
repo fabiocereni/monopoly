@@ -23,8 +23,8 @@ public class Bank {
     public static boolean transfer(Player player, double amount) {
         if (player == null)
             return false;
-        //se deve soldi alla banca controllo se è valido il player
-        if(amount<0 && player.getBalance()<(balance*-1)){
+        //se deve soldi alla banca controllo se ha abbasta money
+        if(amount<0 && player.getBalance()<(amount*-1)){
             balance += player.getBalance();
             System.out.println("Player lost!");
             return false;
