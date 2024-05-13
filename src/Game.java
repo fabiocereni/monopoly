@@ -1,11 +1,11 @@
 import java.util.ArrayList;
 
 public class Game {
-    private static final int MIN_PLAYER = 2;
+    private static final int MIN_PLAYER = 4;
     private static final int MIN_WIDTH_HEIGHT_BOARD =11;
     private static final int NUMBER_OF_DICE = 2;
     private static final int MAX_NUMBER_DICE = 6;
-    private static final double START_AMOUNT=2;
+    private static final double START_AMOUNT=2000;
 
     private static final double PRISION_FEE=50;
     private Bank bank = new Bank();
