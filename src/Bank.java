@@ -7,14 +7,14 @@ public class Bank {
             return false;
         //il pagante non ha abbastanza soldi trasferisce quello che ha
         if(playerPagante.getBalance()<amount){
-            double tmpAmount=playerPagante.getBalance()-amount;
+            double tmpAmount=playerPagante.getBalance()+amount;
             playerRicevente.setBalance(playerRicevente.getBalance()+tmpAmount);
             return false;
         }
 
         //toglie soldi al pagante da soldi al ricevente
         playerPagante.setBalance(playerPagante.getBalance()+amount);
-        playerRicevente.setBalance(playerRicevente.getBalance()+amount);
+        playerRicevente.setBalance(playerRicevente.getBalance()+(-amount));
         return true;
     }
 
