@@ -68,8 +68,8 @@ public class Property extends Cell implements Action, IProperty{
     public boolean action(Player player,StreamInput input) {//action=true => ok , false=> eliminato
         if(player==null)
             return false;
-        //di nessuno
-        if(playerOwner == null && input.getBoolean("Insert if do you want buy it(true/false):")){
+        //di nessuno controllo se utente ha soldi
+        if(playerOwner == null && player.getBalance()>siteCost && input.getBoolean("Insert if do you want buy it(true/false):")){
             //ha comprato
             sell(player);
             playerOwner = player;
@@ -77,16 +77,15 @@ public class Property extends Cell implements Action, IProperty{
         }else if(playerOwner==null) //non compra
             return Bank.transfer(player, getTool());
         //mia
-        if(playerOwner.equals(player)){//mia
-            menuBuild(input,player);
-            return true;
-        }
+        if(playerOwner.equals(player))//mia
+            return menuBuild(input,player);
+
 
         //di una persona
         return Bank.transfer(player,playerOwner,getTool());
     }
 
-    public void menuBuild(StreamInput input,Player playerSrc){
+    public boolean menuBuild(StreamInput input,Player playerSrc){
         int option = 0;
         do {
             System.out.println("Menu game: ");
@@ -96,27 +95,31 @@ public class Property extends Cell implements Action, IProperty{
             option = input.getInt("Insert your option: ");
 
             switch (option) {
-                case 1://costruisco casa
-                    if(canBuild(playerSrc))
+                case 1://costruisco casa se ha soldi può
+                    if(canBuild(playerSrc) && playerSrc.getBalance()>this.costHouse) {
                         cntHouse++;
+                        return Bank.transfer(playerSrc,costHouse);
+                    }
                     if(cntHouse==4){
                         System.out.println("Numero max casa raggiunto");
                         break;
                     }
                     break;
                 case 2://costruisco hotel
-                    if(cntHouse==4 && cntHotel==0){
+                    if(cntHouse==4 && cntHotel==0 && playerSrc.getBalance()>this.costHotel){
                         cntHotel=1;
                         cntHouse=0;
+                        return Bank.transfer(playerSrc,costHotel);
                     }
                     System.out.println("Non hai 4 case o hai già un albergo");
                     break;
                 case 3:
-                    return;
+                    return true;
                 default:
                     System.out.println("Not valid, Retry");
             }
         } while(option != 3);
+        return true;
     }
 
 

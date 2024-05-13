@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 public class Game {
-    private static final int MIN_PLAYER = 2;
+    private static final int MIN_PLAYER = 4;
     private static final int MIN_WIDTH_HEIGHT_BOARD =11;
     private static final int NUMBER_OF_DICE = 2;
     private static final int MAX_NUMBER_DICE = 6;
@@ -25,7 +25,7 @@ public class Game {
         showBoard();
         System.out.println();
 
-        //continua finche solo 1 player nell'array
+        //continua finchè solo 1 player nell'array
         for(int i=0;listPlayer.size() > 1;i++){
             if(i==listPlayer.size())//se arriva al ultimo player lo faccio tornare al primo
                 i=0;
