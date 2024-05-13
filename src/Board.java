@@ -114,8 +114,7 @@ public class Board {
                 for (int j = 0; j < WIDTH; j++) {
                     String description = "";
                     if (listCell.get(countForCell) instanceof IProperty) {
-                        if(((Property)listCell.get(countForCell)).isFree())
-                            description = ((Property)listCell.get(countForCell)).getSiteCost();
+                        description = ((Property)listCell.get(countForCell)).getSiteCost();
                         description = ((Property) listCell.get(countForCell)).getTipoCella().getColorCell().getColor() + description + ColorCell.NERO.getColor();
                         board.append("|").append(description).append(" ".repeat(WIDTH_CELL - 2 - description.length() + 10)).append("|");
                     } else {
@@ -123,6 +122,7 @@ public class Board {
                         board.append("|").append(description).append(" ".repeat(WIDTH_CELL - 2 - description.length())).append("|");
                     }
                     countForCell++;
+
                 }
             }
             // PER I COSTI FARE UN ALTRO IF
@@ -154,9 +154,17 @@ public class Board {
                     countForCell++;
                 }
             } else {
+                countForCell = START_COUNT_CELL_UP;
                 for (int j = 0; j < WIDTH; j++) {
-                    board.append("|").append(" ".repeat(WIDTH_CELL - 2)).append("|");
-                }
+                    String description = "";
+                    if (listCell.get(countForCell) instanceof IProperty) {
+                        description = "t: " + ((Property) listCell.get(countForCell)).getTool() * (-1);
+                        description += ",nH: " + ((Property) listCell.get(countForCell)).getCntHouse() + ",nHo: " + ((Property) listCell.get(countForCell)).getCntHotel();
+                        description = ((Property) listCell.get(countForCell)).getTipoCella().getColorCell().getColor() + description + ColorCell.NERO.getColor();
+                        board.append("|").append(description).append(" ".repeat(WIDTH_CELL - 2 - description.length() + 10)).append("|");
+                    } else
+                        board.append("|").append(description).append(" ".repeat(WIDTH_CELL - 2)).append("|");
+                    countForCell++;                }
             }
             board.append("\n");
         }
@@ -227,8 +235,17 @@ public class Board {
                     countForCell--;
                 }
             } else {
+                countForCell = START_COUNT_CELL_BELOW;
                 for (int j = 0; j < WIDTH; j++) {
-                    board.append("|").append(" ".repeat(WIDTH_CELL - 2)).append("|");
+                    String description = "";
+                    if (listCell.get(countForCell) instanceof IProperty) {
+                        description = "t: " + ((Property) listCell.get(countForCell)).getTool() * (-1);
+                        description += ",nH: " + ((Property) listCell.get(countForCell)).getCntHouse() + ",nHo: " + ((Property) listCell.get(countForCell)).getCntHotel();
+                        description = ((Property) listCell.get(countForCell)).getTipoCella().getColorCell().getColor() + description + ColorCell.NERO.getColor();
+                        board.append("|").append(description).append(" ".repeat(WIDTH_CELL - 2 - description.length() + 10)).append("|");
+                    } else
+                        board.append("|").append(description).append(" ".repeat(WIDTH_CELL - 2)).append("|");
+                    countForCell--;
                 }
             }
             board.append("\n");
@@ -301,7 +318,31 @@ public class Board {
                         board.append(description).append(" ".repeat(WIDTH_CELL - 2)).append("|");
                     }
                     board.append("\n");
-                } else if (j == 4) {
+                } else if (i == 3) {
+                    // FARE MODIFICHE PER AGGIUNGERE COSTO...
+
+                    String description = "";
+                    if (listCell.get(countSx) instanceof IProperty) {
+                        description = "t: " + ((Property) listCell.get(countSx)).getTool() * (-1);
+                        description += ",nH: " + ((Property) listCell.get(countSx)).getCntHouse() + ",nHo: " + ((Property) listCell.get(countSx)).getCntHotel();
+                        description = ((Property) listCell.get(countSx)).getTipoCella().getColorCell().getColor() + description + ColorCell.NERO.getColor();
+                        board.append("|").append(description).append(" ".repeat(WIDTH_CELL - 2 - description.length() + 10)).append("|");
+                    } else
+                        board.append("|").append(description).append(" ".repeat(WIDTH_CELL - 2)).append("|");
+
+                    board.append(" ".repeat(WIDTH_CELL * (WIDTH - 2)));
+
+                    description = "";
+                    if (listCell.get(countDx) instanceof IProperty) {
+                        description = "t: " + ((Property) listCell.get(countDx)).getTool() * (-1);
+                        description += ",nH: " + ((Property) listCell.get(countDx)).getCntHouse() + ",nHo: " + ((Property) listCell.get(countDx)).getCntHotel();
+                        description = ((Property) listCell.get(countDx)).getTipoCella().getColorCell().getColor() + description + ColorCell.NERO.getColor();
+                        board.append("|").append(description).append(" ".repeat(WIDTH_CELL - 2 - description.length() + 10)).append("|");
+                    } else
+                        board.append("|").append(description).append(" ".repeat(WIDTH_CELL - 2)).append("|");
+
+                } else {
+
                     if (!listCell.get(countSx).getListPlayerInCell().isEmpty()) {
                         String nomi = "";
                         for (int k = 0; k < listCell.get(countSx).getListPlayerInCell().size(); k++) {
@@ -312,6 +353,7 @@ public class Board {
                         board.append(" ".repeat(WIDTH_CELL - 2)).append("|").append(" ".repeat(WIDTH_CELL * (WIDTH - 2))).append("|");
                     }
                     countSx--;
+
                     if (!listCell.get(countDx).getListPlayerInCell().isEmpty()) {
                         String nomi = "";
                         for (int k = 0; k < listCell.get(countDx).getListPlayerInCell().size(); k++) {
@@ -322,11 +364,6 @@ public class Board {
                         board.append(" ".repeat(WIDTH_CELL - 2)).append("|\n");
                     }
                     countDx++;
-
-                } else {
-                    // FARE MODIFICHE PER AGGIUNGERE COSTO...
-                    board.append(" ".repeat(WIDTH_CELL - 2)).append("|").append(" ".repeat(WIDTH_CELL * (WIDTH - 2))).append("|"); // parte sx
-                    board.append(" ".repeat(WIDTH_CELL - 2)).append("|\n"); // parte dx
                 }
             }
             if (i != HEIGHT - 1)

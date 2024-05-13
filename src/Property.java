@@ -18,7 +18,7 @@ public class Property extends Cell implements Action, IProperty{
     private Player playerOwner = null;
     private int cntHotel=0,cntHouse=0;
 
-    private int getTool() {
+    public int getTool() {
         return tool+cntHotel*HOTEL_MULTIPLY+cntHouse*HOUSE_MULTIPLY;
     }
 
@@ -63,6 +63,13 @@ public class Property extends Cell implements Action, IProperty{
         return playerOwner==null;
     }
 
+    public int getCntHotel() {
+        return cntHotel;
+    }
+
+    public int getCntHouse() {
+        return cntHouse;
+    }
 
     @Override
     public boolean action(Player player,StreamInput input) {//action=true => ok , false=> eliminato
