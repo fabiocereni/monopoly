@@ -29,7 +29,7 @@ public class Game {
         for(int i=0;listPlayer.size() > 1;i++){
             if(i==listPlayer.size())//se arriva al ultimo player lo faccio tornare al primo
                 i=0;
-            if(!menu(listPlayer.get(i))) {
+            if(menu(listPlayer.get(i))) {
                 System.out.println("Player" + listPlayer.get(i).getPlayerName() + "eliminato!");
                 listPlayer.remove(i);
             }
