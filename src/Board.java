@@ -318,7 +318,7 @@ public class Board {
                         board.append(description).append(" ".repeat(WIDTH_CELL - 2)).append("|");
                     }
                     board.append("\n");
-                } else if (i == 3) {
+                } else if (j == 3) {
                     // FARE MODIFICHE PER AGGIUNGERE COSTO...
 
                     String description = "";
@@ -326,9 +326,9 @@ public class Board {
                         description = "t: " + ((Property) listCell.get(countSx)).getTool() * (-1);
                         description += ",nH: " + ((Property) listCell.get(countSx)).getCntHouse() + ",nHo: " + ((Property) listCell.get(countSx)).getCntHotel();
                         description = ((Property) listCell.get(countSx)).getTipoCella().getColorCell().getColor() + description + ColorCell.NERO.getColor();
-                        board.append("|").append(description).append(" ".repeat(WIDTH_CELL - 2 - description.length() + 10)).append("|");
+                        board.append("").append(description).append(" ".repeat(WIDTH_CELL - 2 - description.length() + 10)).append("|");
                     } else
-                        board.append("|").append(description).append(" ".repeat(WIDTH_CELL - 2)).append("|");
+                        board.append("").append(description).append(" ".repeat(WIDTH_CELL - 2)).append("|");
 
                     board.append(" ".repeat(WIDTH_CELL * (WIDTH - 2)));
 
@@ -337,9 +337,9 @@ public class Board {
                         description = "t: " + ((Property) listCell.get(countDx)).getTool() * (-1);
                         description += ",nH: " + ((Property) listCell.get(countDx)).getCntHouse() + ",nHo: " + ((Property) listCell.get(countDx)).getCntHotel();
                         description = ((Property) listCell.get(countDx)).getTipoCella().getColorCell().getColor() + description + ColorCell.NERO.getColor();
-                        board.append("|").append(description).append(" ".repeat(WIDTH_CELL - 2 - description.length() + 10)).append("|");
+                        board.append("|").append(description).append(" ".repeat(WIDTH_CELL - 2 - description.length() + 10)).append("|\n");
                     } else
-                        board.append("|").append(description).append(" ".repeat(WIDTH_CELL - 2)).append("|");
+                        board.append("|").append(description).append(" ".repeat(WIDTH_CELL - 2)).append("|\n");
 
                 } else {
 
@@ -364,6 +364,7 @@ public class Board {
                         board.append(" ".repeat(WIDTH_CELL - 2)).append("|\n");
                     }
                     countDx++;
+
                 }
             }
             if (i != HEIGHT - 1)
