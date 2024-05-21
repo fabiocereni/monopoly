@@ -3,11 +3,11 @@ import java.util.ArrayList;
 public class Game {
     private static final int MIN_PLAYER = 4;
     private static final int MIN_WIDTH_HEIGHT_BOARD =11;
-    private static final int NUMBER_OF_DICE = 2;
-    private static final int MAX_NUMBER_DICE = 6;
+    private static final int NUMBER_OF_DICE = 2; // 2
+    private static final int MAX_NUMBER_DICE = 6; //6
     private static final double START_AMOUNT=2000;
-
     private static final double PRISION_FEE=50;
+
     private Bank bank = new Bank();
     private StreamInput input = new StreamInput();
     private Board board;
@@ -102,7 +102,7 @@ public class Game {
 
                 case 2:
                     lost = !turn(player);
-                    System.out.println();
+                    System.out.println("\nBANCA -> " + bank.getBalance());
                     showBoard();
                     break;
 
@@ -119,8 +119,9 @@ public class Game {
         if(!player.getIsFree()){
             if(player.getCntTurnPrision()>3)
                 return Bank.transfer(player,PRISION_FEE);
-            int firstNumber = dice.rollDice();
-            int secondNumber = dice.rollDice();
+            Dice prisonDice = new Dice(NUMBER_OF_DICE);
+            int firstNumber = prisonDice.rollDice();
+            int secondNumber = prisonDice.rollDice();
             if(secondNumber==firstNumber){//è libero
                 player.setIsFree(true);
                 return movePlayer(player,firstNumber + secondNumber);

@@ -80,7 +80,7 @@ public class Property extends Cell implements Action, IProperty{
             //ha comprato
             sell(player);
             playerOwner = player;
-            return Bank.transfer(player,siteCost);
+            return true;
         }else if(playerOwner==null) //non compra
             return Bank.transfer(player, getTool());
         //mia
