@@ -1,49 +1,42 @@
 public class Bank {
+    private double bankAssets;
 
-    private static double balance = 1000000;
-
-    public double getBalance() {
-        return balance;
+    public Bank(double bankStartingAssets) {
+        this.bankAssets = bankStartingAssets;
     }
 
-    public static boolean transfer(Player playerPagante, Player playerRicevente, double amount){
-        if(playerPagante==null || playerRicevente==null)
-            return false;
-        //il pagante non ha abbastanza soldi trasferisce quello che ha
-        if(playerPagante.getBalance()<amount){
-            double tmpAmount=playerPagante.getBalance()+amount;
-            playerRicevente.setBalance(playerRicevente.getBalance()+tmpAmount);
+    public boolean send(Player player, double ammount){
+        if(player == null || ammount < 0 || bankAssets < ammount){
+            System.out.println("---ERRORE IN BANCA--QUALCOSA E' ANDATO STORTO---");
             return false;
         }
 
-        //toglie soldi al pagante da soldi al ricevente
-        playerPagante.setBalance(playerPagante.getBalance()+amount);
-        playerRicevente.setBalance(playerRicevente.getBalance()+(-amount));
+        this.bankAssets -= ammount;
+        player.setBalance(player.getBalance() + ammount);
+
         return true;
     }
 
-    //paga o prende da banca
-    //positivo paga la banca,negativo da alla banca
-    public static boolean transfer(Player player, double amount) {
-        if (player == null)
-            return false;
-        //se deve soldi alla banca controllo se ha abbasta money
-        if(amount<0 && player.getBalance()<(amount*-1)){
-            balance += player.getBalance();
-            System.out.println("Player lost!");
+    public boolean receive(Player player, double ammount){
+        if(player == null || ammount < 0){
+            System.out.println("---ERRORE IN BANCA--QUALCOSA E' ANDATO STORTO---");
             return false;
         }
 
-        balance -= amount;
-        player.setBalance(player.getBalance()+amount);
+        if(player.getBalance() < ammount){
+            this.bankAssets += player.getBalance();
+            player.setBalance(0);
+            return true;
+        }
+
+        player.setBalance(player.getBalance() - ammount);
+        this.bankAssets += ammount;
+
         return true;
     }
 
-    @Override
-    public String toString() {
-        return "Bank{" +
-                "balance=" + balance +
-                '}';
+    //DA ELIMINAREEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEe
+    public double getBankAssets() {
+        return bankAssets;
     }
-
 }

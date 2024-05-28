@@ -1,15 +1,13 @@
 import java.util.Random;
 
 public class Dice {
+    private int diceFaces;
 
-    private final int valueMax;
-
-    public Dice(int valueMax) {
-        this.valueMax = valueMax <= 0 ? 6 : valueMax;
+    public Dice(int diceFaces) {
+        this.diceFaces = diceFaces;
     }
 
-    public int rollDice() {
-        return new Random().nextInt(1, valueMax + 1);
+    public int roll(){
+        return new Random().nextInt(1,diceFaces + 1 );
     }
-
 }

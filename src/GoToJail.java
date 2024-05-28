@@ -1,19 +1,20 @@
-public class GoToJail extends Cell implements Action {
+public class GoToJail extends Cell{
+    private int jailPosition;
 
-    private static final int POSITION_JAIL = 10;
-    public GoToJail() {
-        super("GO TO JAIL");
+    public GoToJail(int jailPosition) {
+        super("Go to jail", 0, Color.BLACK);
+        this.jailPosition = jailPosition;
+    }
+
+    public GoToJail(String name, double toll, Color color, int jailPosition) {
+        super(name, toll, color);
+        this.jailPosition = jailPosition;
     }
 
     @Override
-    public String getDescription() {
-        return "";
-    }
-
-    @Override
-    public boolean action(Player player, StreamInput input) {
-        player.setPlayerPosition(POSITION_JAIL);//cambia con constante
-        player.setIsFree(false);
-        return true;
+    public String showLine(int line) {
+        if(line != 2)
+            return super.showLine(line);
+        return  "|" + " ".repeat(22) + "|";
     }
 }

@@ -1,16 +1,17 @@
-import java.util.ArrayList;
-
 public class Jail extends Cell{
 
-    // lista dei player che sono in prigione
-    private ArrayList<Player> listPlayerInJail = new ArrayList<>();
     public Jail(){
-        super("JAIL");
+        super("Jail", 0, Color.BLACK);
+    }
+
+    public Jail(String name, double toll, Color color) {
+        super(name, toll, color);
     }
 
     @Override
-    public String getDescription() {
-        return "";
+    public String showLine(int line) {
+        if(line != 2)
+            return super.showLine(line);
+        return  "|" + " ".repeat(22) + "|";
     }
-
 }

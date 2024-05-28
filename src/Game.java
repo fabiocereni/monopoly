@@ -1,167 +1,238 @@
 import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 
 public class Game {
-    private static final int MIN_PLAYER = 4;
-    private static final int MIN_WIDTH_HEIGHT_BOARD =11;
-    private static final int NUMBER_OF_DICE = 2; // 2
-    private static final int MAX_NUMBER_DICE = 6; //6
-    private static final double START_AMOUNT=2000;
-    private static final double PRISION_FEE=50;
+    //GAME SETTINGS
+    private static final double BANK_STARTING_ASSETS = 1000000; // 1 000 000 CHF
+    private static final double PLAYER_STARTING_ASSETS = 200; // 2 000 CHF
+    private static final int MAX_PLAYERS = 4;//4
+    private static final int MAX_DICE = 2;//2
+    private static final int DICE_FACES = 6;//6
+    private static final int BOARD_DIMENSION = 11; // 11x11
 
-    private Bank bank = new Bank();
-    private StreamInput input = new StreamInput();
+    private Bank bank;
+    private List<Player> players;
+    private List<Player> losers;
     private Board board;
-    private Dice dice;
+    private ArrayList<Dice> dice;
 
-    private ArrayList<Player> listPlayer=new ArrayList<>();
-    private Dice[] listDice;
-    public void startGame() {
+    private InputHandler inputHandler = new InputHandler();
 
-        createBoard();
-        createDice();
-        System.out.println();
-        createPlayers();
-        System.out.println();
-        showBoard();
-        System.out.println();
 
-        //continua finchè solo 1 player nell'array
-        for(int i=0;listPlayer.size() > 1;i++){
-            if(i==listPlayer.size())//se arriva al ultimo player lo faccio tornare al primo
-                i=0;
-            if(menu(listPlayer.get(i))) {
-                System.out.println("Player" + listPlayer.get(i).getPlayerName() + "eliminato!");
-                listPlayer.remove(i);
-            }
-        }
-        System.out.println("Il player" + listPlayer.get(0).getPlayerName() + "Ha vinto");
-    }
-
-    private void createBoard() {
-//      int width = input.ValidInput(0, "Insert the width of the board: ", MIN_WIDTH_HEIGHT_BOARD);
-//      int height = input.ValidInput(0, "Insert the height of the board: ", MIN_WIDTH_HEIGHT_BOARD);
-//      board = new Board(width, height);
+    public Game(){
+        bank = new Bank(BANK_STARTING_ASSETS);
+        players = new ArrayList<>(MAX_PLAYERS);
+        losers = new ArrayList<>();
         board = new Board();
+        dice = new ArrayList<>(MAX_DICE);
     }
 
-    private void createDice() {
-//      int maxValueDice = input.ValidInput(0, "Insert the max number of the dice: ", MIN_NUMBER_DICE);
-//      dice = new Dice(maxValueDice);
-        listDice = new Dice[NUMBER_OF_DICE];
-        for (int i = 0; i < listDice.length; i++) {
-            listDice[i] = new Dice(MAX_NUMBER_DICE);
+    public void start(){
+        this.loadPlayers();
+        board.loadBoard(BOARD_DIMENSION, players);
+        this.diceGenerator();
+
+        this.roundsManager();
+    }
+
+    private void loadPlayers(){
+        int counter = 1;
+
+        List<Character> symbols = new LinkedList<>();
+        for (int i = 0; i < MAX_PLAYERS; i++) {
+            String name = inputHandler.playerName(counter);
+            char symbol =  inputHandler.playerSymbol(name);
+            while(this.containsSymbol(symbols, symbol)){
+                System.out.println("> Mi dispiace " + name + ", ma sembra che il simbolo '" + symbol + "' sia già stato usato!");
+                symbol =  inputHandler.playerSymbol(name);
+            }
+            symbols.add(symbol);
+
+            players.add(new Player(name, symbol));
+            bank.send(players.get(i), PLAYER_STARTING_ASSETS);
+
+            counter++;
+        }
+
+    }
+
+    private boolean containsSymbol(List<Character> symbols, char symbol) {
+        for (Character c : symbols) {
+            if(c == symbol)
+                return true;
+        }
+        return false;
+    }
+
+    private void diceGenerator(){
+        for (int i = 0; i < MAX_DICE; i++) {
+            dice.add(new Dice(DICE_FACES));
         }
     }
 
-    private void createPlayers() {
-        boolean isValidPlayer = false;
-//      int numberPlayer = input.ValidInput(0, "insert number of players: ", MIN_PLAYER);
-//      listPlayers = new Player[numberPlayer];
+    private void roundsManager(){
+        int currentPlayer = 0;
 
-        for (int i = 0; i < MIN_PLAYER; i++) {
-            String name = "";
-            char symbol;
-            System.out.println("Player " + (i + 1));
-            name = input.getString("Insert name: ");
-            do {
-                symbol = input.getString("Insert symbol: ").charAt(0);
-                isValidPlayer = isUniqSymbol(symbol);
-            } while (isValidPlayer);
-            listPlayer.add(new Player(name,symbol));
-            Bank.transfer(listPlayer.get(i), START_AMOUNT);
-            //metto utente nella prima cella
-            board.getListCell().get(listPlayer.get(i).getPlayerPosition()).addPlayer(listPlayer.get(i));
-            System.out.println();
-        }
+        do{
+            this.playerRound(currentPlayer);//<------------GESTIONE TURNO DEL GIOCATORE
 
-        for (Player tmp : listPlayer) {
-            System.out.println(tmp.toString());
-        }
+            currentPlayer = nextPlayer(currentPlayer);
+
+            if(checkForWinner()) {
+                this.finish(currentPlayer);
+                break;
+            }
+        }while(true);
     }
 
-    private void showBoard() {
+    private void playerRound(int currentPlayer){
+        if(players.get(currentPlayer) == null)
+            return;
+
+        if(players.get(currentPlayer).isImprisoned()){
+            jailRound(currentPlayer);
+            return;
+        }
+
         System.out.print(board);
-    }
+        System.out.println("> BANK ASSETS: " + bank.getBankAssets());//<----DA ELIMINAREEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+        this.showMenu(currentPlayer);
 
-    private boolean menu(Player player) {
-        boolean lost = false;
-        int option = 0;
 
+        int oldPosition = players.get(currentPlayer).getPosition();
+        boolean repeat = true;//<-----DA MODIFICARE, CICLO INFINITO
         do {
-            System.out.println(player.getPlayerName() + "'S TURN");
-            System.out.println("Menu game: ");
-            System.out.println("1 - show tha balance of current player");
-            System.out.println("2 - dice roll and move current player");
-            option = input.getInt("Insert your option: ");
-
-            switch (option) {
+            int choice = inputHandler.askPlayerChoice();
+            switch (choice) {
                 case 1:
-                    System.out.println(player.showBalance());
-                    System.out.println();
+                    System.out.println("> Patrimonio: " + players.get(currentPlayer).getBalance());
                     break;
 
                 case 2:
-                    lost = !turn(player);
-                    System.out.println("\nBANCA -> " + bank.getBalance());
-                    showBoard();
+                    int jumps = 0;
+                    for (Integer result : rollDice()) {
+                        jumps += result;
+                    }
+                    this.move(currentPlayer, jumps);
+                    repeat = false;
                     break;
 
                 default:
-                    System.out.println("Not valid, Retry");
+                    System.out.println("> Input invalido!");
             }
-        } while(option != 2);
+        }while(repeat);
 
-        return lost;
+        //RICHIAMO IL TABELLONE CHE VALUTERA' L'AZIONE DA ESEGUIRE
+        board.cellAction(players.get(currentPlayer), bank);
+
+        System.out.println("|Sei finito su:");
+        System.out.println(board.showCurrentCell(players.get(currentPlayer).getPosition()));
+        System.out.println("|Premere invio per passare il turno ...");
+
+        this.stillInGame(currentPlayer);
+        inputHandler.askForInput(true);
     }
 
-    private boolean movePlayer(Player player, int numberDice) {
-        //è in prigone?
-        if(!player.getIsFree()){
-            if(player.getCntTurnPrision()>3)
-                return Bank.transfer(player,PRISION_FEE);
-            Dice prisonDice = new Dice(NUMBER_OF_DICE);
-            int firstNumber = prisonDice.rollDice();
-            int secondNumber = prisonDice.rollDice();
-            if(secondNumber==firstNumber){//è libero
-                player.setIsFree(true);
-                return movePlayer(player,firstNumber + secondNumber);
-            }//non libero
-            return true;
+    private void jailRound(int currentPlayer){
+        Player player = players.get(currentPlayer);
+        int round = player.getRoundsImprisoned();
+        player.setRoundsImprisoned(round + 1);
+        System.out.println("|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TURNO " + (round + 1) + " IN PRIGIONE DI " + player.getName().toUpperCase() + "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|");
+        System.out.println("> Patrimonio: " + player.getBalance());
+
+        if(round < 3) {
+            System.out.println("|Premere invio per lanciare i dadi:");
+            inputHandler.askForInput(false);
+
+            List<Integer> diceResult = rollDice();
+            int exitValue = diceResult.get(0);
+            for (Integer number : diceResult) {
+                if (number != exitValue) {
+                    System.out.println("|Premere invio per passare il turno ...");
+                    inputHandler.askForInput(false);
+                    return;
+                }
+            }
+
+            System.out.println("> Sei libero!");
+            player.setImprisoned(false);
+            player.setRoundsImprisoned(0);
+
+            this.move(currentPlayer, exitValue * MAX_DICE);
+            board.cellAction(players.get(currentPlayer), bank);
+
+            System.out.println("|Premere invio per passare il turno ...");
+            inputHandler.askForInput(false);
         }
-        //passa dal via?
-        board.getListCell().get(player.getPlayerPosition()).removePlayer(player);
-        int totalPositionPlayer = player.getPlayerPosition() + numberDice;
-        if (totalPositionPlayer > board.getListCell().size())
-            new Go().action(player, input);
-        //sposto player
-        int currentPositionPlayer = (player.getPlayerPosition() + numberDice) % board.getListCell().size();
-        player.setPlayerPosition(currentPositionPlayer);
-        board.getListCell().get(currentPositionPlayer).addPlayer(player);
-        //action se devo farla
-        if(board.getListCell().get(currentPositionPlayer) instanceof Action)
-            return ((Action) board.getListCell().get(currentPositionPlayer)).action(player, input);
+        else{
+            System.out.println("|Premere invio per pagare 50 di cauzione:");
+            inputHandler.askForInput(false);
+            bank.receive(player, 50);
+            player.setImprisoned(false);
+            player.setRoundsImprisoned(0);
+        }
+    }
+
+    private List<Integer> rollDice(){
+        List<Integer> out = new ArrayList<>();
+        int jumps = 0;
+        int count = 1;
+        for (Dice dice : dice) {
+            out.add(dice.roll());
+
+            System.out.println(count + "° dado: " + out.get(count - 1));
+            count++;
+        }
+
+        return  out;
+    }
+
+    private void move(int currentPlayer, int jumps){
+        int nCells = BOARD_DIMENSION * 2 + (BOARD_DIMENSION - 2) * 2;
+        int oldPosition = players.get(currentPlayer).getPosition();
+        int newPosition = oldPosition + jumps;
+
+        if(newPosition > nCells - 1){
+            newPosition = newPosition - nCells;
+            bank.send(players.get(currentPlayer), 100); // DA CAPIRE COME FARE IN MODO DA PRENDERE IL VALORE DALLA CELLA E NON INSERIRLO A MANO
+        }
+
+        players.get(currentPlayer).setPosition(newPosition);
+        board.movePlayer(players.get(currentPlayer), oldPosition);
+    }
+
+    private int nextPlayer(int currentPlayer){
+        return currentPlayer == players.size() - 1 ? 0 : currentPlayer + 1;
+    }
+
+    private boolean checkForWinner(){
+        return losers.size() == players.size() - 1;
+    }
+
+    public void finish(int winner){
+        System.out.println("|Complimenti " + players.get(winner).getName() + " hai vinto! (patrimonio: " + players.get(winner).getBalance() + ")");
+        inputHandler.close();
+    }
+
+    private boolean stillInGame(int currentPlayer){
+        Player current = players.get(currentPlayer);
+        if(current.getBalance() <= 0){
+            System.out.println("|" + current.getName() + " è andato in bancarotta!");
+            board.removePlayer(players.get(currentPlayer));
+            losers.add(current);
+            players.set(currentPlayer, null);
+            return false;
+        }
         return true;
     }
-    private boolean turn(Player player) {
-        int numberDice = 0;
-        for (int i = 0; i < listDice.length; i++) {
-            numberDice += listDice[i].rollDice();
-        }
-        System.out.println(player.getPlayerName() + " is rolling the dice and the number is " + numberDice);
 
-        return movePlayer(player,numberDice);
-    }
-
-    private boolean isUniqSymbol(char symbol) {
-        for (Player playerTmp : listPlayer) {
-            if (playerTmp == null)
-                return false;
-            if (playerTmp.getPlayerSymbol() == symbol) {
-                System.out.println("There are two player with the same symbol");
-                System.out.println();
-                return true;
-            }
-        }
-        return false;
+    private void showMenu(int currentPlayer){
+        System.out.println("|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~TURNO DI " + players.get(currentPlayer).getName().toUpperCase() + "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|");
+        System.out.println("""
+                | Seleziona
+                | 1.~> Visualizza patrimonio;
+                | 2.~~> Tira i dadi.
+                """);
     }
 }

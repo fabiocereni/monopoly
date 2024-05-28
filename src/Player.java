@@ -1,87 +1,61 @@
-import java.util.Arrays;
-import java.util.Objects;
-
 public class Player {
+    private static int id_counter = 0;
 
-    private boolean isFree=true;
-    private int cntTurnPrision;
-    private String playerName;
-    private char playerSymbol;
+    private int id;
+    private String name;
+    private char symbol;
     private double balance;
+    private int position;
+    private boolean isImprisoned;
+    private int roundsImprisoned;
 
-
-
-    private int[] countPropertyColor=new int[ColorCell.values().length];
-
-    private int playerPosition;
-
-    public void setBalance(double balance){
-        this.balance=balance;
-    }
-
-    public void addProperty(ColorCell coloreBuy){
-        countPropertyColor[coloreBuy.ordinal()] += 1;
-    }
-
-    public boolean getIsFree() {
-        return isFree;
-    }
-
-    public void setIsFree(boolean free) {
-        isFree = free;
-    }
-
-    public int getCntTurnPrision() {
-        return cntTurnPrision;
-    }
-
-    public Player(String playerName, char playerSymbol) {
-        this.playerName = playerName == null || playerName.isBlank() ? "Player idk" : playerName;
-        this.playerSymbol = playerSymbol == '0' ? 'A' : playerSymbol;
+    public Player(String name, char symbol){
+        this.id = id_counter++;
+        this.name = name;
+        this.symbol = symbol;
         this.balance = 0;
-        this.playerPosition = 0;
+        this.position = 0;
+        this.isImprisoned = false;
+        this.roundsImprisoned = 0;
     }
-    public void setPlayerPosition(int playerPosition) {
-        this.playerPosition = playerPosition;
+
+    public String getName() {
+        return name;
+    }
+
+    public char getSymbol() {
+        return symbol;
     }
 
     public double getBalance() {
         return balance;
     }
 
-    public String showBalance() {
-        return "Balance of " + playerName + " is " + getBalance();
+    public int getPosition() {
+        return position;
     }
 
-    public String getPlayerName() {
-        return playerName;
+    public void setBalance(double balance) {
+        this.balance = balance;
     }
 
-    public char getPlayerSymbol() {
-        return playerSymbol;
+    public void setPosition(int position) {
+        this.position = position;
     }
 
-    public int getPlayerPosition() {
-        return playerPosition;
+    public boolean isImprisoned() {
+        return isImprisoned;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Player player = (Player) o;
-        return playerSymbol == player.playerSymbol && Double.compare(balance, player.balance) == 0 && playerPosition == player.playerPosition && Objects.equals(playerName, player.playerName) && Arrays.equals(countPropertyColor, player.countPropertyColor);
+    public void setImprisoned(boolean imprisoned) {
+        isImprisoned = imprisoned;
     }
 
-    @Override
-    public String toString() {
-        return "Player{" +
-                "playerName='" + playerName + '\'' +
-                ", playerSymbol=" + playerSymbol +
-                ", balance=" + balance +
-                ", playerPosition=" + playerPosition +
-                '}';
+    public int getRoundsImprisoned() {
+        return roundsImprisoned;
     }
 
-
+    public void setRoundsImprisoned(int roundsImprisoned) {
+        this.roundsImprisoned = roundsImprisoned;
+    }
 }
