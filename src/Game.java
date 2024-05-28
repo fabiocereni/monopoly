@@ -5,7 +5,7 @@ import java.util.List;
 public class Game {
     //GAME SETTINGS
     private static final double BANK_STARTING_ASSETS = 1000000; // 1 000 000 CHF
-    private static final double PLAYER_STARTING_ASSETS = 200; // 2 000 CHF
+    private static final double PLAYER_STARTING_ASSETS = 150; // 2 000 CHF
     private static final int MAX_PLAYERS = 4;//4
     private static final int MAX_DICE = 2;//2
     private static final int DICE_FACES = 6;//6
@@ -79,8 +79,9 @@ public class Game {
 
             currentPlayer = nextPlayer(currentPlayer);
 
-            if(checkForWinner()) {
-                this.finish(currentPlayer);
+            int winner = checkForWinner();
+            if(winner >= 0) {
+                this.finish(winner);
                 break;
             }
         }while(true);
@@ -206,8 +207,15 @@ public class Game {
         return currentPlayer == players.size() - 1 ? 0 : currentPlayer + 1;
     }
 
-    private boolean checkForWinner(){
-        return losers.size() == players.size() - 1;
+    private int checkForWinner(){
+        if(losers.size() == players.size() - 1){
+            for (Player player : players) {
+                if(player != null)
+                    return players.indexOf(player);
+            }
+        }
+
+        return -1;
     }
 
     public void finish(int winner){
