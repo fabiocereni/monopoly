@@ -5,10 +5,10 @@ import java.util.List;
 public class Game {
     //GAME SETTINGS
     private static final double BANK_STARTING_ASSETS = 1000000; // 1 000 000 CHF
-    private static final double PLAYER_STARTING_ASSETS = 150; // 2 000 CHF
+    private static final double PLAYER_STARTING_ASSETS = 5000; // 2 000 CHF
     private static final int MAX_PLAYERS = 4;//4
-    private static final int MAX_DICE = 2;//2
-    private static final int DICE_FACES = 6;//6
+    private static final int MAX_DICE = 8;//2
+    private static final int DICE_FACES = 1;//6
     private static final int BOARD_DIMENSION = 11; // 11x11
 
     private Bank bank;
@@ -129,10 +129,14 @@ public class Game {
 
         System.out.println("|Sei finito su:");
         System.out.println(board.showCurrentCell(players.get(currentPlayer).getPosition()));
+        boolean clearInput = this.buildingPropertiesManager(players.get(currentPlayer));
         System.out.println("|Premere invio per passare il turno ...");
 
         this.stillInGame(currentPlayer);
-        inputHandler.askForInput(true);
+        if(!clearInput)
+            inputHandler.askForInput(true);
+        else
+            inputHandler.askForInput(false);
     }
 
     private void jailRound(int currentPlayer){
@@ -173,6 +177,61 @@ public class Game {
             player.setImprisoned(false);
             player.setRoundsImprisoned(0);
         }
+    }
+
+    private boolean buildingPropertiesManager(Player player){
+        Cell currentCell = board.getCell(player.getPosition());
+        if(currentCell instanceof BuildingProperty bp){
+            if(bp.getOwner() == null){
+                System.out.println("|Vuoi comprare la proprietà a " + bp.getPropertyPrice() + " ?");
+                if(!inputHandler.askDualChoice()) {
+                    bank.receive(player, bp.getToll());
+                    return true;
+                }
+                if(player.getBalance() < bp.getPropertyPrice()) {
+                    System.out.println("> Non hai abbastanza soldi (patrimonio: " + player.getBalance() + ", costo operazione -> " + bp.getPropertyPrice() + ")");
+                    bank.receive(player, bp.getToll());
+                    return true;
+                }
+
+                bank.receive(player, bp.getPropertyPrice());
+                bp.setOwner(player);
+                return true;
+            }
+
+            if(bp.getOwner() == player){
+                //chiedo se vuole costruire case o albergi
+                System.out.println("|Vuoi costruire sulla proprietà " + bp.getPropertyPrice() + " ?");
+                if(!inputHandler.askDualChoice())
+                    return true;
+                if(bp.getHouses() < 4) {
+                    int choice;
+                    do {
+                        System.out.println("|Quante case vuoi costruire ? (costo di una casa: " + bp.getHousePrice() + ")");
+                        choice = inputHandler.askInt(1, 4 - bp.getHouses());
+                        if(player.getBalance() < bp.getHousePrice() * choice)
+                            System.out.println("> Non hai abbastanza soldi (patrimonio: " + player.getBalance() + ", costo operazione -> " + (bp.getHousePrice() * choice) + ")");
+
+                    }while(player.getBalance() < bp.getHousePrice() * choice);
+
+                    bank.receive(player, bp.getHousePrice() * choice);
+                    for (int i = 0; i < choice; i++) {
+                        bp.addHouse();
+                    }
+                    return true;
+                }
+                System.out.println("|Hai già 4 case, vuoi demolirle per costruire un hotel? (costo di un hotel: " + bp.getHotelPrice() + ")");
+                if(inputHandler.askDualChoice()){
+                    if(player.getBalance() < bp.getHotelPrice())
+                        System.out.println("> Non hai abbastanza soldi (patrimonio: " + player.getBalance() + ", costo operazione -> " + bp.getHotelPrice() + ")");
+                    bank.receive(player, bp.getHotelPrice());
+                    bp.removeAllHouses();
+                    bp.addHotel();
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private List<Integer> rollDice(){
@@ -227,6 +286,7 @@ public class Game {
         Player current = players.get(currentPlayer);
         if(current.getBalance() <= 0){
             System.out.println("|" + current.getName() + " è andato in bancarotta!");
+            board.cleanProperties(current);
             board.removePlayer(players.get(currentPlayer));
             losers.add(current);
             players.set(currentPlayer, null);

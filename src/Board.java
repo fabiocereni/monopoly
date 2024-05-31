@@ -97,6 +97,11 @@ public class Board {
 
     public void cellAction(Player player, Bank bank){
         Cell currentCell = cells.get(player.getPosition());
+        if(currentCell instanceof  BuildingProperty bp){
+            if(bp.getOwner() != null)
+                bank.transfer(player, bp.getToll(), bp.getOwner());
+            return;
+        }
         if(currentCell instanceof Property property){
             bank.receive(player, property.getToll());
         }
@@ -112,6 +117,24 @@ public class Board {
             player.setPosition(boardDimension - 1);
             movePlayer(player, oldPosition);
         }
+    }
+
+    public boolean cleanProperties(Player player){
+        if(player == null)
+            return false;
+
+        for (Cell cell : cells) {
+            if(cell instanceof  BuildingProperty bp && bp.getOwner() == player){
+                bp.removeAllHotels();
+                bp.removeAllHouses();
+                bp.setOwner(null);
+            }
+        }
+        return true;
+    }
+
+    public Cell getCell(int index) {
+        return cells.get(index);
     }
 
     public String showCurrentCell(int position) {

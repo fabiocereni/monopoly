@@ -14,6 +14,7 @@ public class Bank {
         this.bankAssets -= ammount;
         player.setBalance(player.getBalance() + ammount);
 
+        System.out.println("{La banca ha INVIATO "  + ammount + " a " + player.getName() + " }");
         return true;
     }
 
@@ -32,8 +33,29 @@ public class Bank {
         player.setBalance(player.getBalance() - ammount);
         this.bankAssets += ammount;
 
+        System.out.println("{La banca ha RICEVUTO "  + ammount + " a " + player.getName() + " }");
         return true;
     }
+
+    public boolean transfer(Player sender, double ammount, Player receiver) {
+        if (sender == null || receiver == null || ammount < 0){
+            System.out.println("---ERRORE IN BANCA QUALCOSA E' ANDATO STORTO NEL TRASFERIMENTO TRA GIOCATORI---");
+            return false;
+        }
+
+        if(sender.getBalance() < ammount){
+            receiver.setBalance(receiver.getBalance() + sender.getBalance());
+            sender.setBalance(0);
+            return true;
+        }
+
+        sender.setBalance(sender.getBalance() - ammount);
+        receiver.setBalance(receiver.getBalance() + ammount);
+
+        System.out.println("{ " + sender.getName() + " ha INVIATO " + ammount + " a " + receiver.getName() + " }");
+        return true;
+    }
+
 
     //DA ELIMINAREEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEe
     public double getBankAssets() {

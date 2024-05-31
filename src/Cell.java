@@ -50,16 +50,22 @@ public abstract class Cell {
             case 2:
                 DecimalFormat twoDigitsFormat = new DecimalFormat();
                 twoDigitsFormat.setMaximumFractionDigits(2);
-                out += "|Paga " + twoDigitsFormat.format(toll);
+                out += "|Paga " + twoDigitsFormat.format(getToll());
                 out += " ".repeat(23 - out.length());
                 break;
 
             case 3:
-                out += "|" + " ".repeat(22);
+                out += "|";
+                if(this instanceof BuildingProperty bp)
+                    out += "Proprietario: " + (bp.getOwner() == null ? "banca" : bp.getOwner().getName());
+                out += " ".repeat(23 - out.length());
                 break;
 
             case 4:
-                out += "|" + " ".repeat(22);
+                out += "|";
+                if(this instanceof BuildingProperty bp)
+                    out += "#Case: " + bp.getHouses() + " #Hotel: " + bp.getHotels();
+                out += " ".repeat(23 - out.length());
                 break;
 
             case 5:

@@ -44,6 +44,41 @@ public class InputHandler {
         scanner.nextLine();
     }
 
+    public boolean askDualChoice(){
+        System.out.println("|Inserisci 'si' oppure 'no' per effettuare la tua scelta: ");
+
+        String choice = scanner.nextLine();
+        boolean loop = true;
+        do {
+            if (choice.equalsIgnoreCase("si") || choice.equalsIgnoreCase("no")){
+                loop = false;
+            }else {
+                System.out.println("> Errore! Reinserisci: ");
+                choice = scanner.nextLine();
+            }
+        }while(loop);
+
+        return choice.equalsIgnoreCase("si");
+    }
+
+    public int askInt(int min, int max){
+        System.out.println("|Inserisci un numero compreso tra " + min + " e " + max + " (estremi compresi): ");
+        int out;
+        do {
+            while (!scanner.hasNextInt()) {
+                System.out.println("> Devi inserire un numero! Reinserisci");
+                scanner.nextLine();
+            }
+            out = scanner.nextInt();
+            if (out < min || out > max) {
+                System.out.println("> Numero non compreso nell'intervallo! Reinserisci: ");
+                scanner.nextLine();
+            }
+        }while (out < min || out > max);
+
+        return out;
+    }
+
     public void close(){
         scanner.close();
     }
