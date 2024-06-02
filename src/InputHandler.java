@@ -18,11 +18,16 @@ public class InputHandler {
 
     public char playerSymbol(String name) {
         System.out.print("> Bene " + name + ", ora scegli il tuo simbolo: ");
-        char symbol = scanner.nextLine().charAt(0);
+        char symbol = '\0';
+        String input = scanner.nextLine();
+        if(!input.isEmpty())
+            symbol = input.charAt(0);
 
-        while (symbol < 'a' || symbol > 'z') {
+        while ((symbol < 'a' || symbol > 'z') && (symbol < 'A' || symbol > 'Z')) {
             System.out.print("> Mi dispiace " + name + ", ma sono accettati simboli dalla 'a' alla 'z'! Prova con un altro simbolo: ");
-            symbol = scanner.nextLine().charAt(0);
+            input = scanner.nextLine();
+            if(!input.isEmpty())
+                symbol = input.charAt(0);
         }
 
         return symbol;
