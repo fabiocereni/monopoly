@@ -2,7 +2,7 @@ public class GoToJail extends Cell{
     private int jailPosition;
 
     public GoToJail(int jailPosition) {
-        super("Go to jail", 0, Color.BLACK);
+        super("Vai in prigione", 0, Color.BLACK);
         this.jailPosition = jailPosition;
     }
 

@@ -14,7 +14,7 @@ public class Bank {
         this.bankAssets -= ammount;
         player.setBalance(player.getBalance() + ammount);
 
-        System.out.println("{La banca ha INVIATO "  + ammount + " a " + player.getName() + " }");
+        System.out.println("{La banca ha INVIATO "  + ammount + " A " + player.getName() + " }");
         return true;
     }
 
@@ -33,7 +33,7 @@ public class Bank {
         player.setBalance(player.getBalance() - ammount);
         this.bankAssets += ammount;
 
-        System.out.println("{La banca ha RICEVUTO "  + ammount + " a " + player.getName() + " }");
+        System.out.println("{La banca ha RICEVUTO "  + ammount + " DA " + player.getName() + " }");
         return true;
     }
 
@@ -52,7 +52,7 @@ public class Bank {
         sender.setBalance(sender.getBalance() - ammount);
         receiver.setBalance(receiver.getBalance() + ammount);
 
-        System.out.println("{ " + sender.getName() + " ha INVIATO " + ammount + " a " + receiver.getName() + " }");
+        System.out.println("{ " + sender.getName() + " ha INVIATO " + ammount + " A " + receiver.getName() + " }");
         return true;
     }
 

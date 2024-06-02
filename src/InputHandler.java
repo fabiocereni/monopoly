@@ -46,6 +46,7 @@ public class InputHandler {
 
     public boolean askDualChoice(){
         System.out.println("|Inserisci 'si' oppure 'no' per effettuare la tua scelta: ");
+        scanner.nextLine();
 
         String choice = scanner.nextLine();
         boolean loop = true;

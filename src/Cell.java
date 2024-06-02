@@ -85,6 +85,10 @@ public abstract class Cell {
         return out += "|" + Color.RESET;
     }
 
+    public String getName() {
+        return name;
+    }
+
     public double getToll() {
         return toll;
     }

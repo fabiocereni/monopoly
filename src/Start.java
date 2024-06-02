@@ -2,7 +2,7 @@ public class Start extends Cell {
     private double prize;
 
     public Start(double prize){
-        super("Start", 0, Color.BLACK);
+        super("Via", 0, Color.BLACK);
         this.prize = prize < 0 ? 100 : prize;
     }
 

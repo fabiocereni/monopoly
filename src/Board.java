@@ -10,7 +10,7 @@ public class Board {
 
 
     public Board() {
-        cells = new ArrayList<Cell>();
+        cells = new ArrayList<Cell>(40);
     }
 
     //CELLE DI CUI CONOSCO LA POSIZIONE: start - stazioni - jail - goToJail - parcheggio
@@ -64,8 +64,9 @@ public class Board {
         tmp.add(new BuildingProperty("Largo Augusto", this.randomTollGenerator(50, 150), Color.GREEN));
         tmp.add(new BuildingProperty("Viale dei Giardini", this.randomTollGenerator(50, 150), Color.BLUE));
         tmp.add(new BuildingProperty("Parco della Vittoria", this.randomTollGenerator(50, 150), Color.BLUE));
-        for (int i = 0; i < 6; i++) {
-            tmp.add(new Property("Transito", 0, Color.BLACK));
+        for (int i = 0; i < 3; i++) {
+            tmp.add(new Probabilities());
+            tmp.add(new Unforeseen());
         }
 
         //MESCOLO LA LISTA
@@ -95,12 +96,12 @@ public class Board {
         }
     }
 
-    public void cellAction(Player player, Bank bank){
+    public int cellAction(Player player, Bank bank, List<Card> probabilitiesDeck, List<Card> unforeseenDeck){
         Cell currentCell = cells.get(player.getPosition());
         if(currentCell instanceof  BuildingProperty bp){
             if(bp.getOwner() != null)
                 bank.transfer(player, bp.getToll(), bp.getOwner());
-            return;
+            return 0;
         }
         if(currentCell instanceof Property property){
             bank.receive(player, property.getToll());
@@ -117,6 +118,44 @@ public class Board {
             player.setPosition(boardDimension - 1);
             movePlayer(player, oldPosition);
         }
+        if(currentCell instanceof Probabilities || currentCell instanceof Unforeseen){
+            Card drawedCard;
+
+            if(currentCell instanceof Probabilities) {
+                drawedCard = probabilitiesDeck.get(0);
+                probabilitiesDeck.remove(0);
+                probabilitiesDeck.add(drawedCard);
+            }else{
+                drawedCard = unforeseenDeck.get(0);
+                unforeseenDeck.remove(0);
+                unforeseenDeck.add(drawedCard);
+            }
+            String message = "|" + (currentCell instanceof Probabilities ? "PROBABILITA'" : "IMPREVISTO") + "!";
+            System.out.println(Color.RED + message + Color.RESET);
+            String moveTo = drawedCard.activate(player, bank);
+            int newCellPosition = 0;
+            if(moveTo != null){
+                for (Cell cell : cells) {
+                    if(cell == null)
+                        continue;
+                    if(cell.getName().equalsIgnoreCase((String) drawedCard.getConsequence())) {
+                        if(cells.indexOf(cell) == boardDimension - 1){
+                            player.setImprisoned(true);
+                            int oldPosition = player.getPosition();
+                            player.setPosition(boardDimension - 1);
+                            movePlayer(player, oldPosition);
+                            return 0;
+                        }else{
+                            newCellPosition = cells.indexOf(cell);
+                        }
+                        break;
+                    }
+                }
+                return newCellPosition > player.getPosition() ? newCellPosition - player.getPosition() : nCells - player.getPosition() + newCellPosition;
+            }
+        }
+
+        return 0;
     }
 
     public boolean cleanProperties(Player player){
