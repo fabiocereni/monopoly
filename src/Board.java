@@ -96,6 +96,7 @@ public class Board {
         }
     }
 
+    //Sbagliato, il cellAction dovrebbe stare in GAME
     public int cellAction(Player player, Bank bank, List<Card> probabilitiesDeck, List<Card> unforeseenDeck){
         Cell currentCell = cells.get(player.getPosition());
         if(currentCell instanceof  BuildingProperty bp){
@@ -130,7 +131,7 @@ public class Board {
                 unforeseenDeck.remove(0);
                 unforeseenDeck.add(drawedCard);
             }
-            String message = "|" + (currentCell instanceof Probabilities ? "PROBABILITA'" : "IMPREVISTO") + "!";
+            String message = "\n|" + (currentCell instanceof Probabilities ? "PROBABILITA'" : "IMPREVISTO");
             System.out.println(Color.RED + message + Color.RESET);
             String moveTo = drawedCard.activate(player, bank);
             int newCellPosition = 0;
@@ -156,6 +157,16 @@ public class Board {
         }
 
         return 0;
+    }
+
+    public boolean allColorOwner(Player player, Color color){
+        for (Cell cell : cells) {
+            if(cell != null && cell instanceof BuildingProperty bp){
+                if(bp.getColor() == color && bp.getOwner() != player)
+                    return false;
+            }
+        }
+        return true;
     }
 
     public boolean cleanProperties(Player player){

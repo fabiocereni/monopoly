@@ -136,17 +136,16 @@ public class Game {
         }
 
         System.out.print(board);
-        System.out.println("> BANK ASSETS: " + bank.getBankAssets());//<----DA ELIMINAREEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+        System.out.println("> BANK ASSETS: " + bank.getBankAssets() + " CHF");
         this.showMenu(currentPlayer);
 
 
-        int oldPosition = currentPlayer.getPosition();
         boolean repeat = true;//<-----DA MODIFICARE, CICLO INFINITO
         do {
             int choice = inputHandler.askPlayerChoice();
             switch (choice) {
                 case 1:
-                    System.out.println("> Patrimonio: " + currentPlayer.getBalance());
+                    System.out.println("> Patrimonio: " + currentPlayer.getBalance() + " CHF\n");
                     break;
 
                 case 2:
@@ -168,7 +167,7 @@ public class Game {
         if(jumps > 0)
             this.move(currentPlayer, jumps);
 
-        System.out.println("|Sei finito su:");
+        System.out.println("\n> Sei finito su:");
         System.out.println(board.showCurrentCell(currentPlayer.getPosition()));
         boolean clearInput = this.buildingPropertiesManager(currentPlayer);
         System.out.println("|Premere invio per passare il turno ...");
@@ -211,7 +210,7 @@ public class Game {
             inputHandler.askForInput(false);
         }
         else{
-            System.out.println("|Premere invio per pagare 50 di cauzione:");
+            System.out.println("|Premere invio per pagare 50 CHF di cauzione:");
             inputHandler.askForInput(false);
             bank.receive(currentPlayer, 50);
             currentPlayer.setImprisoned(false);
@@ -223,13 +222,13 @@ public class Game {
         Cell currentCell = board.getCell(player.getPosition());
         if(currentCell instanceof BuildingProperty bp){
             if(bp.getOwner() == null){
-                System.out.println("|Vuoi comprare la proprietà a " + bp.getPropertyPrice() + " ?");
+                System.out.println("|Vuoi comprare la proprietà a " + bp.getPropertyPrice() + " CHF?\t(patrimonio: " + player.getBalance() + " CHF)");
                 if(!inputHandler.askDualChoice()) {
                     bank.receive(player, bp.getToll());
                     return true;
                 }
                 if(player.getBalance() < bp.getPropertyPrice()) {
-                    System.out.println("> Non hai abbastanza soldi (patrimonio: " + player.getBalance() + ", costo operazione -> " + bp.getPropertyPrice() + ")");
+                    System.out.println("> Non hai abbastanza soldi (patrimonio: " + player.getBalance() + " CHF, costo operazione -> " + bp.getPropertyPrice() + " CHF)");
                     bank.receive(player, bp.getToll());
                     return true;
                 }
@@ -239,18 +238,18 @@ public class Game {
                 return true;
             }
 
-            if(bp.getOwner() == player){
+            if(bp.getOwner() == player && board.allColorOwner(player, bp.getColor())){
                 //chiedo se vuole costruire case o albergi
-                System.out.println("|Vuoi costruire sulla proprietà " + bp.getPropertyPrice() + " ?");
+                System.out.println("|Vuoi costruire sulla proprietà " + bp.getPropertyPrice() + " CHF?\t(patrimonio:" + player.getBalance() + " CHF)");
                 if(!inputHandler.askDualChoice())
                     return true;
                 if(bp.getHouses() < 4) {
                     int choice;
                     do {
-                        System.out.println("|Quante case vuoi costruire ? (costo di una casa: " + bp.getHousePrice() + ")");
+                        System.out.println("|Quante case vuoi costruire ? (costo di una casa: " + bp.getHousePrice() + " CHF)");
                         choice = inputHandler.askInt(1, 4 - bp.getHouses());
                         if(player.getBalance() < bp.getHousePrice() * choice)
-                            System.out.println("> Non hai abbastanza soldi (patrimonio: " + player.getBalance() + ", costo operazione -> " + (bp.getHousePrice() * choice) + ")");
+                            System.out.println("> Non hai abbastanza soldi (patrimonio: " + player.getBalance() + "CHF , costo operazione -> " + (bp.getHousePrice() * choice) + " CHF)");
 
                     }while(player.getBalance() < bp.getHousePrice() * choice);
 
@@ -260,10 +259,10 @@ public class Game {
                     }
                     return true;
                 }
-                System.out.println("|Hai già 4 case, vuoi demolirle per costruire un hotel? (costo di un hotel: " + bp.getHotelPrice() + ")");
+                System.out.println("|Hai già 4 case, vuoi demolirle per costruire un hotel? (costo di un hotel: " + bp.getHotelPrice() + " CHF)");
                 if(inputHandler.askDualChoice()){
                     if(player.getBalance() < bp.getHotelPrice())
-                        System.out.println("> Non hai abbastanza soldi (patrimonio: " + player.getBalance() + ", costo operazione -> " + bp.getHotelPrice() + ")");
+                        System.out.println("> Non hai abbastanza soldi (patrimonio: " + player.getBalance() + " CHF, costo operazione -> " + bp.getHotelPrice() + " CHF)");
                     bank.receive(player, bp.getHotelPrice());
                     bp.removeAllHouses();
                     bp.addHotel();
@@ -281,7 +280,7 @@ public class Game {
         for (Dice dice : dice) {
             out.add(dice.roll());
 
-            System.out.println(count + "° dado: " + out.get(count - 1));
+            System.out.println("> Lancio " + count + "° dado: " + out.get(count - 1));
             count++;
         }
 

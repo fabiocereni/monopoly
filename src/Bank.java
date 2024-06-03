@@ -57,7 +57,6 @@ public class Bank {
     }
 
 
-    //DA ELIMINAREEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEe
     public double getBankAssets() {
         return bankAssets;
     }

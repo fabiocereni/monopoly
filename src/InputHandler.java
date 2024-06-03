@@ -34,24 +34,27 @@ public class InputHandler {
     }
 
     public int askPlayerChoice() {
-        System.out.println("| Inserisci la tua scelta: ");
+        System.out.print("| Inserisci la tua scelta: ");
+
         while (!scanner.hasNextInt()) {
             System.out.print("> Errore! Reinserisci: ");
             scanner.nextLine();
         }
-        return scanner.nextInt();
+        int choice = scanner.nextInt();
+        scanner.nextLine();
+
+        return choice;
     }
 
     public void askForInput(boolean cleanTwice){
-        if(cleanTwice)
-            scanner.nextLine();
+//        if(cleanTwice)
+//            scanner.nextLine();
 
         scanner.nextLine();
     }
 
     public boolean askDualChoice(){
-        System.out.println("|Inserisci 'si' oppure 'no' per effettuare la tua scelta: ");
-        scanner.nextLine();
+        System.out.print("|Inserisci 'si' oppure 'no' per effettuare la tua scelta: ");
 
         String choice = scanner.nextLine();
         boolean loop = true;
@@ -59,7 +62,7 @@ public class InputHandler {
             if (choice.equalsIgnoreCase("si") || choice.equalsIgnoreCase("no")){
                 loop = false;
             }else {
-                System.out.println("> Errore! Reinserisci: ");
+                System.out.print("> Errore! Reinserisci: ");
                 choice = scanner.nextLine();
             }
         }while(loop);
@@ -68,16 +71,16 @@ public class InputHandler {
     }
 
     public int askInt(int min, int max){
-        System.out.println("|Inserisci un numero compreso tra " + min + " e " + max + " (estremi compresi): ");
+        System.out.print("|Inserisci un numero compreso tra " + min + " e " + max + " (estremi compresi): ");
         int out;
         do {
             while (!scanner.hasNextInt()) {
-                System.out.println("> Devi inserire un numero! Reinserisci");
+                System.out.print("> Devi inserire un numero! Reinserisci");
                 scanner.nextLine();
             }
             out = scanner.nextInt();
             if (out < min || out > max) {
-                System.out.println("> Numero non compreso nell'intervallo! Reinserisci: ");
+                System.out.print("> Numero non compreso nell'intervallo! Reinserisci: ");
                 scanner.nextLine();
             }
         }while (out < min || out > max);

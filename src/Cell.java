@@ -93,6 +93,10 @@ public abstract class Cell {
         return toll;
     }
 
+    public Color getColor() {
+        return color;
+    }
+
     @Override
     public String toString() {
         String out = "_".repeat(24) + "\n";

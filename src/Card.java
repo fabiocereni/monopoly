@@ -10,7 +10,7 @@ public class Card {
     }
 
     public String activate(Player player, Bank bank){
-        System.out.println(Color.YELLOW + message + Color.RESET);
+        System.out.println(Color.YELLOW + "> " + message + Color.RESET);
         switch(action){
             case "paga":
                 bank.receive(player, (Integer) consequence);
